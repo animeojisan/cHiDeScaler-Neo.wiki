@@ -15,6 +15,7 @@ Some applications use rendering/capture paths that Windows Graphics Capture cann
 
 Try:
 
+- Disable hardware acceleration in the source application
 - Switching the source application between windowed / borderless / fullscreen
 - Disabling special overlays in the source application
 - Testing another capture source to determine whether the problem is source-specific
