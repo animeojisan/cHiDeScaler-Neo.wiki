@@ -3,7 +3,7 @@
 [English](FAQ) | [日本語](ja-Home)
 
 ## CPU内蔵のGPU（iGPU）でも動作しますか？
-はい。例）Corei3 9100のiGPUですと1080/24pキャプチャに`Anime4K_Restore_CNN_S`ひとつならコマ落ち無しで動作します。
+はい。例）Core i3-9100のiGPUですと1080/24pキャプチャに`Anime4K_Restore_CNN_S`ひとつならコマ落ち無しで動作します。
 
 ## NVIDIA GPUが必須ですか？
 いいえ。標準のDirectML経路はより幅広いWindows GPUでの利用を想定しています。TensorRTはNVIDIA RTX向けのオプションです。
