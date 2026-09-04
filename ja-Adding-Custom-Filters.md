@@ -27,7 +27,7 @@ shaders/
 
 ```text
 models/
-`
+```
 
 ## 外部Libretro `.slangp` プリセット
 
