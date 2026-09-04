@@ -16,8 +16,8 @@ ONNXは主にAIアップスケーリング、映像復元、時間軸安定化�
 | **AnimeJaNai HD V3.1 Sharp1 Performance** | x2 | 上記V3.1 PerformanceのSharp系。標準版より輪郭・線を強めに出したい場合向け。素材によっては強く見えるため標準版と比較して選んでください。 |
 | **AnimeJaNai SD V1 beta34 Compact** | x2 | SDアニメ向け。AnimeJaNai公式では、SDモデルはSD映像を「HDで制作されたように見せる」ことを目標にした系列と説明されています。十分な性能があれば、その後にHDモデルを重ねる使い方も想定されています。 |
 | **AnimeJaNai V2L1 x2** | x2 | AnimeJaNaiの旧V2系軽量モデル。V2系列はV1より元絵への忠実度を重視し、過剰シャープや線の黒化、ディテール消失を抑える方向で開発されました。Neoでは一部のSDアニメ向けチェーンに使用しています。 |
-| **cHiDeNoise Compact V1** | x2 | アニメを中心に、ノイズ除去と2倍AIアップスケーリングを同時に行うモデル。UltraCompactよりノイズ除去・復元力を重視する代わりに負荷が高めです。 |
-| **cHiDeNoise UltraCompact V1.1** | x2 | cHiDeNoiseの軽量版。Compactよりリアルタイム性を優先。細かな復元・ノイズ除去精度はCompactより控えめですが、軽いGPUで使いやすいモデルです。 |
+| **cHiDeNoise Compact V1** | x1 | 地上/BSデジタル放送のMPEG2ノイズ除去に特化したモデル。UltraCompactよりノイズ除去・復元力を重視する代わりに負荷が高めです。 |
+| **cHiDeNoise UltraCompact V1.1** | x1 | cHiDeNoiseの軽量版。Compactよりリアルタイム性を優先。細かな復元・ノイズ除去精度はCompactより控えめですが、軽いGPUで使いやすいモデルです。 |
 | **ToHeart 35mm Compact V1.1** | x2 | 90年代のフィルム制作アニメを中心に、35mmフィルムらしい情報量を残しながら復元・2倍化する目的のモデル。作者説明では、軽いクロスカラーノイズ、ハロー、リンギング、インターレース解除ミス等への対応を意識し、元情報を極力残す方向で制作されています。ToHeart以外の90年代フィルム制作アニメ、状態の良いDVD等にも向きます。 |
 | **LosOdy360 Compact V2** | x2 | Neoに搭載されているXBOX 360 / PS3世代の720p系素材向け復元・アップスケールモデル。Compact版は品質側のモデルです。 |
 | **LosOdy360 UltraCompact V1** | x2 | LosOdy360の軽量版。720pのX360 / PS3系素材で、Compactより負荷を抑えたい場合向けです。 |
