@@ -93,4 +93,4 @@ Lite50 → Lite75 → Lite
 - [ToHeart 35mm Compact / 作者による解説](https://hddvddegogo.livedoor.blog/archives/52245801.html)
 - [LosOdy X360 / 作者による解説](https://youtu.be/7N3iSl-ExOc?si=T73NatuU-E3vVIQx)
 
-LosOdy360、umzi等、Neo同梱モデルのうち独立した公式解説ページを確認できないものについては、実際のモデル名・Neo標準プリセットでの用途を基準に説明しています。
+Neo同梱モデルのうち独立した公式解説ページを確認できないものについては、実際のモデル名・Neo標準プリセットでの用途を基準に説明しています。
