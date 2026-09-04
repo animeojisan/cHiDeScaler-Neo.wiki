@@ -2,7 +2,7 @@
 
 [English](GPU-Selection-and-Vulkan) | [日本語](ja-Home)
 
-最近のNeoでは、使用GPUの明示選択と、対応処理でのVulkan経路を利用できます。
+Neoでは、使用GPUの明示選択と、対応処理でのVulkan経路を利用できます。
 
 ## GPUを選択する理由
 
