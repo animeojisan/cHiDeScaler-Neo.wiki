@@ -46,3 +46,11 @@ Models that cannot use the TensorRT path may use DirectML instead, depending on 
 Use **DirectML** when compatibility and simplicity are most important.
 
 Try **TensorRT** when you have a supported NVIDIA RTX GPU and need more ONNX performance.
+
+## Benchmark Results (RTX 5070 Ti)
+
+| Filter                          |    Input |  DirectML |  TensorRT |    Speedup |
+| ------------------------------- | -------: | --------: | --------: | ---------: |
+| AnimeJaNai HD V3.1 Performance  |  854×480 |  ~3.83 ms |  ~2.33 ms | **~1.64×** |
+| AnimeJaNai SD V1 beta34 Compact |  640×480 | ~10.58 ms |  ~4.70 ms | **~2.25×** |
+| RIFE v4.22 Lite                 | 1280×720 | ~28.21 ms | ~12.36 ms | **~2.28×** |
