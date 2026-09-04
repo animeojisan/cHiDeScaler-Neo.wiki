@@ -89,7 +89,7 @@ Lite50 → Lite75 → Lite
 - [RIFE — Real-Time Intermediate Flow Estimation](https://github.com/hzwer/ECCV2022-RIFE)
 - [DRBA — Distance Ratio Based Adjuster for Animeinterp](https://github.com/routineLife1/DRBA)
 - [vs_temporalfix](https://github.com/pifroggi/vs_temporalfix)
-- [cHiDeNoise / 作者による解説](https://hddvddegogo.livedoor.blog/archives/52231167.html)
+- [cHiDeNoise / 作者による解説](https://youtu.be/olfhTekTTUo?si=TDCePrXXm7kPn0d0)
 - [ToHeart 35mm Compact / 作者による解説](https://hddvddegogo.livedoor.blog/archives/52245801.html)
 
 LosOdy360、umzi等、Neo同梱モデルのうち独立した公式解説ページを確認できないものについては、v697の実際のモデル名・Neo標準プリセットでの用途を基準に説明しています。
