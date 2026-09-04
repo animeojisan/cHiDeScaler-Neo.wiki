@@ -68,7 +68,7 @@ UL is not automatically the best practical choice. At high input resolutions, la
 | Filter | Scale | Description |
 |---|---:|---|
 | **FineSharp RT** | 1x | Fine-detail sharpening for added crispness without relying only on a hard edge halo. |
-| **Adaptive Sharpen** | 1x | Edge-adaptive sharpening. Magpie describes this family as focusing on blurry edges while producing less noise, ringing and striping than common sharpening methods. |
+| **Adaptive Sharpen** | 1x | Adaptively sharpens primarily blurred edges while minimizing the increase of noise, ringing, and banding compared with conventional sharpening methods.|
 | **aWarpSharp2 RT** | 1x | Warp-based line tightening. Useful for thick or soft anime outlines. |
 | **aWarpSharp3 RT** | 1x | Another aWarpSharp implementation; used by several Neo anime presets to tighten line work. |
 | **kvarpline RT** | 1x | Warp/line-shape correction filter. Best used conservatively because high strength can visibly alter shapes. |
