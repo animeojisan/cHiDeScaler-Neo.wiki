@@ -19,8 +19,8 @@ ONNXは主にAIアップスケーリング、映像復元、時間軸安定化�
 | **cHiDeNoise Compact V1** | x1 | 地上/BSデジタル放送のMPEG2ノイズ除去に特化したモデル。UltraCompactよりノイズ除去・復元力を重視する代わりに負荷が高めです。 |
 | **cHiDeNoise UltraCompact V1.1** | x1 | cHiDeNoiseの軽量版。Compactよりリアルタイム性を優先。細かな復元・ノイズ除去精度はCompactより控えめですが、負荷が軽減され扱いやすいモデルです。 |
 | **ToHeart 35mm Compact V1.1** | x2 | 90年代のフィルム制作アニメを中心に、35mmフィルムらしい情報量を残しながら復元・2倍化する目的のモデル。作者説明では、軽いクロスカラーノイズ、ハロー、リンギング、インターレース解除ミス等への対応を意識し、元情報を極力残す方向で制作されています。ToHeart以外の90年代フィルム制作アニメ、状態の良いDVD等にも向きます。 |
-| **LosOdy360 Compact V2** | x2 | Neoに搭載されているXBOX 360 / PS3世代の720p系素材向け復元・アップスケールモデル。Compact版は品質側のモデルです。 |
-| **LosOdy360 UltraCompact V1** | x2 | LosOdy360の軽量版。720pのX360 / PS3系素材で、Compactより負荷を抑えたい場合向けです。 |
+| **LosOdy X360 Compact V2** | x2 | Neoに搭載されているXBOX 360 / PS3世代の720p系素材向け復元・アップスケールモデル。Compact版は品質側のモデルです。 |
+| **LosOdy X360 UltraCompact V1** | x2 | LosOdy360の軽量版。720pのX360 / PS3系素材で、Compactより負荷を抑えたい場合向けです。 |
 | **umzi mahou RTMoSR** | x2 | Neoでは **HD Anime** 用プリセットに採用している非常に軽量なRTMoSR系2倍モデル。高負荷なCompact系モデルを使わずに軽くHDアニメを補正・拡大したい場合の選択肢です。 |
 
 ### AnimeJaNai V3.1 Standard / Sharpについて
@@ -91,5 +91,6 @@ Lite50 → Lite75 → Lite
 - [vs_temporalfix](https://github.com/pifroggi/vs_temporalfix)
 - [cHiDeNoise / 作者による解説](https://youtu.be/olfhTekTTUo?si=TDCePrXXm7kPn0d0)
 - [ToHeart 35mm Compact / 作者による解説](https://hddvddegogo.livedoor.blog/archives/52245801.html)
+- [LosOdy X360 / 作者による解説](https://youtu.be/7N3iSl-ExOc?si=T73NatuU-E3vVIQx)
 
-LosOdy360、umzi等、Neo同梱モデルのうち独立した公式解説ページを確認できないものについては、v697の実際のモデル名・Neo標準プリセットでの用途を基準に説明しています。
+LosOdy360、umzi等、Neo同梱モデルのうち独立した公式解説ページを確認できないものについては、実際のモデル名・Neo標準プリセットでの用途を基準に説明しています。
