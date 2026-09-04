@@ -5,6 +5,7 @@
 ### English
 - [Getting Started](Getting-Started)
 - [Interface / Controls](Interface-and-Controls)
+- [Add Custom Languages](Custom-Languages)
 - [Filters / Presets](Filters-and-Presets)
   - [Built-in GLSL Filters](Built-in-GLSL-Filters)
   - [Built-in ONNX Filters](Built-in-ONNX-Filters)
@@ -23,6 +24,7 @@
 ### 日本語
 - [導入と基本操作](ja-Getting-Started)
 - [画面と操作項目](ja-Interface-and-Controls)
+- [言語ファイルを追加する](ja-Custom-Languages)
 - [フィルター / プリセット](ja-Filters-and-Presets)
   - [内蔵GLSLフィルター](ja-Built-in-GLSL-Filters)
   - [内蔵ONNXフィルター](ja-Built-in-ONNX-Filters)
