@@ -87,7 +87,7 @@ See [DirectML and TensorRT](DirectML-and-TensorRT).
 - [RIFE — Real-Time Intermediate Flow Estimation](https://github.com/hzwer/ECCV2022-RIFE)
 - [DRBA — Distance Ratio Based Adjuster for Animeinterp](https://github.com/routineLife1/DRBA)
 - [vs_temporalfix](https://github.com/pifroggi/vs_temporalfix)
-- [cHiDeNoise — author's documentation](https://hddvddegogo.livedoor.blog/archives/52231167.html)
+- [cHiDeNoise — author's documentation](https://youtu.be/olfhTekTTUo?si=TDCePrXXm7kPn0d0)
 - [ToHeart 35mm Compact — author's documentation](https://hddvddegogo.livedoor.blog/archives/52245801.html)
 
 For bundled models such as LosOdy360 and umzi where a dedicated official documentation page could not be confirmed, the descriptions above are deliberately based on the actual v697 model names and their use in Neo's bundled presets.
