@@ -15,7 +15,8 @@
 - [アップスケーリング](ja-Upscaling)
 - [フレーム補間](ja-Frame-Interpolation)
 - [アスペクト比補正とクロップ](ja-Aspect-Ratio-and-Crop)
-- [外部 CRT Beam Simulator](ja-External-CRT-Beam-Simulator)
+- [CRT Beam Simulator-Neo](ja-CRT-Beam-Simulator)
+- [Retro Crisis GDV-NTSC の導入](ja-Retro-Crisis-GDV-NTSC)
 - [カスタムフィルターの追加](ja-Adding-Custom-Filters)
 
 ### バックエンドとパフォーマンス
@@ -43,7 +44,7 @@
 - 使用GPUの選択
 - アスペクト比補正 / クロップ
 - 多言語GUI / ポータブル設定
-- 外部 CRT Beam Simulator の追加対応
+- CRT Beam Simulator-Neo を標準内蔵
 
 > **HDRについて:** cHiDeScaler-Neo は現在、SDR映像の処理・出力を前提としています。通常の処理モードとしてHDRには対応していません。
 

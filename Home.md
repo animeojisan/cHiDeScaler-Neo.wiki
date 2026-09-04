@@ -15,7 +15,8 @@
 - [Upscaling](Upscaling)
 - [Frame Interpolation](Frame-Interpolation)
 - [Aspect Ratio and Crop](Aspect-Ratio-and-Crop)
-- [External CRT Beam Simulator](External-CRT-Beam-Simulator)
+- [CRT Beam Simulator-Neo](CRT-Beam-Simulator)
+- [Retro Crisis GDV-NTSC installation](Retro-Crisis-GDV-NTSC)
 - [Adding Custom Filters](Adding-Custom-Filters)
 
 ### Backends and performance
@@ -43,7 +44,7 @@
 - GPU selection
 - Aspect-ratio correction and crop controls
 - Multi-language GUI and portable configuration
-- Optional external CRT Beam Simulator support
+- Built-in CRT Beam Simulator-Neo
 
 > **HDR:** cHiDeScaler-Neo currently targets SDR video processing and output. HDR is not supported as a normal processing mode.
 

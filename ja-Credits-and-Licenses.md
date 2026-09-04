@@ -25,7 +25,7 @@ cHiDeScaler-Neoは個人開発プロジェクトですが、オープンソー�
 
 ## CRT Beam Simulator
 
-外部CRT電子ビームシミュレーションは、Mark Rejhon氏 / Timothy Lottes氏によるBlur Bustersのオープンソース CRT Beam Simulator を基礎としています。
+Neo内蔵CRT電子ビームシミュレーションは、Mark Rejhon氏 / Timothy Lottes氏によるBlur Bustersのオープンソース CRT Beam Simulator を基礎としています。
 
 - [Blur Busters / crt-beam-simulator](https://github.com/blurbusters/crt-beam-simulator)
 

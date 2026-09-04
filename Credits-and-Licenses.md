@@ -25,7 +25,7 @@ The Neo README currently acknowledges projects including:
 
 ## CRT Beam Simulator
 
-The external CRT electron-beam simulation is based on the Blur Busters open-source CRT Beam Simulator work by Mark Rejhon and Timothy Lottes.
+The built-in CRT electron-beam simulation is based on the Blur Busters open-source CRT Beam Simulator work by Mark Rejhon and Timothy Lottes.
 
 - [Blur Busters / crt-beam-simulator](https://github.com/blurbusters/crt-beam-simulator)
 
