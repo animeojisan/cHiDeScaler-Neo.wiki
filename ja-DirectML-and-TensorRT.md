@@ -46,3 +46,11 @@ TensorRTで利用できないモデルは、使用中のNeoバージョンやモ
 互換性と手軽さを優先する場合は **DirectML**。
 
 対応NVIDIA RTX GPUでONNX処理速度を重視する場合は **TensorRT** を試してください。
+
+## 実測（RTX 5070Ti）
+| フィルター                           |       入力 |  DirectML |  TensorRT |        高速化 |
+| ------------------------------- | -------: | --------: | --------: | ---------: |
+| AnimeJaNai HD V3.1 Performance  |  854×480 |  約3.83 ms |  約2.33 ms | **約1.64倍** |
+| AnimeJaNai SD V1 beta34 Compact |  640×480 | 約10.58 ms |  約4.70 ms | **約2.25倍** |
+| RIFE v4.22 Lite                 | 1280×720 | 約28.21 ms | 約12.36 ms | **約2.28倍** |
+
