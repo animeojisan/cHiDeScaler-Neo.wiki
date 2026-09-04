@@ -48,6 +48,10 @@ CRT Beam Simulator-Neo is primarily intended for high-refresh-rate displays.
 
 For 60 fps content, **120 Hz** is a practical starting point; **240 Hz** provides more temporal resolution. Stable frame pacing is also important.
 
+## Smooth pacing : Recommended Off
+
+Please disable Smooth pacing, as it may prevent the frame rate from exceeding 60 fps or cause unstable performance.
+
 ## Reference project
 
 The beam-simulation concept is based on the open-source Blur Busters CRT Beam Simulator project:
