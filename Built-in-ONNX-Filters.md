@@ -2,7 +2,7 @@
 
 [English](Home) | [日本語](ja-Built-in-ONNX-Filters)
 
-This page covers the ONNX models bundled with **cHiDeScaler-Neo v697 (2026-09-04)**.
+This page covers the ONNX models bundled with **cHiDeScaler-Neo**.
 
 Neo uses ONNX primarily for AI upscaling/restoration, temporal stabilization, and frame interpolation. ONNX processing is generally heavier than GLSL, and performance depends strongly on input resolution, GPU, backend, and model architecture.
 

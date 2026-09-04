@@ -2,7 +2,7 @@
 
 [English](Home) | [日本語](ja-Built-in-GLSL-Filters)
 
-This page covers the GLSL filters bundled with **cHiDeScaler-Neo v697 (2026-09-04)**.
+This page covers the GLSL filters bundled with **cHiDeScaler-Neo**.
 
 GLSL filters are generally lighter than ONNX models and can be freely chained for upscaling, restoration, denoising, sharpening, CRT simulation, resizing, and other processing. Actual performance depends heavily on input resolution, GPU, and filter order.
 
