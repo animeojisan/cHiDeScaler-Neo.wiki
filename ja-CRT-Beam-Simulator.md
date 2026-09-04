@@ -46,6 +46,10 @@ CRT Beam Simulator-Neo
 
 60fps素材なら **120Hz** が実用上の基本ラインで、**240Hz** ではさらに時間方向の分解能を確保できます。安定したフレームタイミングも重要です。
 
+## 描画安定化をオフ推奨
+
+fpsが60fps以上に上がらなかったり不安定になるのでオフにしてください。
+
 ## 参考プロジェクト
 
 - [Blur Busters CRT Beam Simulator](https://github.com/blurbusters/crt-beam-simulator)
