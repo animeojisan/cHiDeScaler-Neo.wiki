@@ -38,3 +38,7 @@ If the result is too slow, see [Performance Tips](Performance-Tips).
 ## Updating
 
 For a portable update, it is safest to extract a new version into a separate folder first. Back up your custom presets, shaders, models, and settings before replacing files.
+
+## Uninstallation
+
+Close the application, then delete the entire `cHiDeScaler-Neo` folder to complete the uninstallation.
