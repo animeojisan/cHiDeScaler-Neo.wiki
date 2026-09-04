@@ -20,6 +20,10 @@ shaders/
 
 Compatible ONNX models can be added to Neo's model structure. Compatibility depends on the graph, inputs/outputs, scale factor, precision and model type.
 
+```text
+models/
+```
+
 ## External Libretro `.slangp` presets
 
 Neo has a dedicated external Libretro preset area:
