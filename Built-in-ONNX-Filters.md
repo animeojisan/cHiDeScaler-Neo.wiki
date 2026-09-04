@@ -19,8 +19,8 @@ Neo uses ONNX primarily for AI upscaling/restoration, temporal stabilization, an
 | **cHiDeNoise Compact V1** | x1 | A model specialized for removing MPEG-2 compression noise from Japanese terrestrial and BS digital broadcasts. Compared with the UltraCompact version, it prioritizes stronger denoising and restoration quality at the cost of higher processing load. |
 | **cHiDeNoise UltraCompact V1.1** | x1 | Lighter cHiDeNoise variant prioritizing real-time speed. Denoise/detail recovery is more conservative than Compact. |
 | **ToHeart 35mm Compact V1.1** | x2 | Restoration/upscaling model aimed at retaining a 35mm-film-like character in 1990s cel anime. The author's documentation specifically mentions light cross-color noise, halo, ringing and deinterlacing errors while attempting to preserve source information. It can also work well with other film-produced 1990s anime and good DVD sources. |
-| **LosOdy360 Compact V2** | x2 | Neo-bundled restoration/upscaling model used for 720p-era Xbox 360 / PS3-type sources. Compact is the quality-oriented variant. |
-| **LosOdy360 UltraCompact V1** | x2 | Lighter LosOdy360 variant for the same 720p/X360/PS3-oriented use case. |
+| **LosOdy X360 Compact V2** | x2 | Neo-bundled restoration/upscaling model used for 720p-era Xbox 360 / PS3-type sources. Compact is the quality-oriented variant. |
+| **LosOdy X360 UltraCompact V1** | x2 | Lighter LosOdy360 variant for the same 720p/X360/PS3-oriented use case. |
 | **umzi mahou RTMoSR** | x2 | Very lightweight RTMoSR-family 2x model used by Neo's **HD Anime** preset. Useful when a low-cost HD-anime enhancement/upscale is preferred over heavier Compact-class models. |
 
 ### AnimeJaNai V3.1 Standard vs Sharp
@@ -89,5 +89,7 @@ See [DirectML and TensorRT](DirectML-and-TensorRT).
 - [vs_temporalfix](https://github.com/pifroggi/vs_temporalfix)
 - [cHiDeNoise — author's documentation](https://youtu.be/olfhTekTTUo?si=TDCePrXXm7kPn0d0)
 - [ToHeart 35mm Compact — author's documentation](https://hddvddegogo.livedoor.blog/archives/52245801.html)
+- [LosOdy X360 — author's documentation](https://youtu.be/7N3iSl-ExOc?si=T73NatuU-E3vVIQx)
 
-For bundled models such as LosOdy360 and umzi where a dedicated official documentation page could not be confirmed, the descriptions above are deliberately based on the actual v697 model names and their use in Neo's bundled presets.
+For bundled Neo models that do not have a dedicated official documentation page, the descriptions are based on the actual model names and their intended use in Neo's built-in presets.
+
