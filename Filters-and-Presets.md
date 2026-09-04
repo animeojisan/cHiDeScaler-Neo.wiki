@@ -8,6 +8,15 @@ Neo applies filters in the order shown in the chain. Order can materially change
 
 Typical filter types include GLSL, ONNX, frame interpolation, Slang/`.slangp`, resize, CRT, denoise, sharpen and deband filters.
 
+## Built-in filter guides
+
+The filters bundled with Neo are documented separately by processing type:
+
+- [Built-in GLSL Filters](Built-in-GLSL-Filters) — Anime4K, FSRCNNX, RAVU, CRT, denoise, deband, sharpen, resize, pixel-art filters, and more
+- [Built-in ONNX Filters](Built-in-ONNX-Filters) — AnimeJaNai, cHiDeNoise, ToHeart 35mm, RIFE, DRBA, TemporalFix, and other bundled AI models
+
+These pages describe the filters actually bundled with the current Neo package and group them by purpose.
+
 ## Presets
 
 A preset stores a useful filter-chain configuration and related options.

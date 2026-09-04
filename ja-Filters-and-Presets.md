@@ -8,6 +8,15 @@ Neoはチェーンに表示されている順番でフィルターを処理し�
 
 GLSL、ONNX、フレーム補間、Slang / `.slangp`、Resize、CRT、ノイズ除去、シャープ、Debandなどを組み合わせられます。
 
+## 内蔵フィルターの説明
+
+Neoに標準同梱されているフィルターは、処理方式ごとに別ページへまとめています。
+
+- [内蔵GLSLフィルター](ja-Built-in-GLSL-Filters) — Anime4K、FSRCNNX、RAVU、CRT、ノイズ除去、Deband、シャープ、Resize、Pixel-artなど
+- [内蔵ONNXフィルター](ja-Built-in-ONNX-Filters) — AnimeJaNai、cHiDeNoise、ToHeart 35mm、RIFE、DRBA、TemporalFixなどのAIモデル
+
+各ページでは、現在のNeoに実際に同梱されているフィルターを用途別に説明しています。
+
 ## プリセット
 
 プリセットはフィルターチェーンと関連設定を保存したものです。
