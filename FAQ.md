@@ -2,6 +2,9 @@
 
 [English](Home) | [日本語](ja-FAQ)
 
+## Does it work with integrated graphics (iGPU)?
+Yes. For example, on the integrated GPU of a Core i3-9100, a 1080p/24 fps capture can run Anime4K_Restore_CNN_S without frame drops.
+
 ## Does Neo require an NVIDIA GPU?
 No. The standard DirectML path targets broader Windows GPU compatibility. TensorRT is optional and NVIDIA RTX-specific.
 
