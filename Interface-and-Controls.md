@@ -18,7 +18,7 @@ Capture resolution controls how many pixels are processed before the final outpu
 
 ## FPS limit
 
-Limits the number of frames that need to be processed. This can be useful when the source itself has a lower effective frame rate.
+Limits input frames before filtering and interpolation. For example, accepting 8 fps with x15 interpolation gives a target of 120 fps. See [Frame Interpolation](Frame-Interpolation) for Boost and VSync.
 
 ## Duplicate-frame reduction
 

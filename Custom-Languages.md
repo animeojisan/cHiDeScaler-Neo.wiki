@@ -10,7 +10,7 @@ No source-code modification or rebuild is required. Place a translated JSON file
 
 ## Built-in languages
 
-Neo v697 includes:
+Neo includes the following languages:
 
 | Language | File |
 |---|---|

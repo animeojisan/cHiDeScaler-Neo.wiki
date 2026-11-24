@@ -32,3 +32,7 @@ TensorRT is optional and uses the separate `backends/tensorrt/` pack.
 ## Development note
 
 When changing capture, rendering, GPU selection, backend switching, or frame interpolation, test both the new feature and the normal non-feature path. Real-time pipeline changes can affect latency and stability even when image output looks correct.
+
+## Rebuilding the DLSS Neural Rendering bridge
+
+Extract the public source ZIP and place `external/DLSS-main/` beside `BUILD_DLSSNR_BACKEND.bat`. Check that the SDK's `include/` and `lib/` directories are directly inside `DLSS-main/`, then run the batch file. The build installs the bridge DLL and its matching `backend.json` under `backends/dlssnr/`. The default location for the runtime file `nvngx_dlssnr.dll` is `backends/dlssnr/runtime/`.

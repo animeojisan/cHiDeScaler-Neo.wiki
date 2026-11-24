@@ -20,7 +20,7 @@
 - [カスタムフィルターの追加](ja-Adding-Custom-Filters)
 
 ### バックエンドとパフォーマンス
-- [DirectML と TensorRT](ja-DirectML-and-TensorRT)
+- [ONNXバックエンドと追加パック](ja-ONNX-Backends)
 - [GPU選択と Vulkan](ja-GPU-Selection-and-Vulkan)
 - [軽量化・パフォーマンス調整](ja-Performance-Tips)
 
@@ -36,9 +36,10 @@
 - Windows Graphics Capture（WGC）
 - GLSL / ONNX フィルターチェーンとプリセット
 - ONNXモデル / mpv互換GLSLシェーダーの追加
+- NeoRTX / NeoAMD / NeoARC オプションバックエンド
 - DirectML ONNXバックエンド
 - GeForce RTX 20 / 30 / 40 / 50シリーズ向けオプションTensorRTバックエンド
-- RIFE / DRBA フレーム補間（x2～x5）
+- RIFE / DRBA フレーム補間（最大x15、x2.5にも対応）
 - FPS上限 / 重複フレーム削減
 - 描画安定化 / VSync / キャプチャ解像度設定
 - 使用GPUの選択

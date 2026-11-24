@@ -44,22 +44,17 @@ The upstream `vs_temporalfix` project describes TemporalFix as a post-filter tha
 
 ## Frame interpolation
 
+**NeoRIFE interpolates both animation and live-action footage.** It estimates intermediate images from two consecutive frames to smooth camera and subject motion. XS, S and standard give you a choice of processing cost for either type of footage.
+
 | Model | Use / characteristics |
 |---|---|
-| **RIFE v4.22 Lite50** | Lightest bundled Neo RIFE variant. Prioritizes speed. Like other optical-flow interpolation methods, subtitles, UI, scene cuts, occlusion and very fast motion can produce artifacts. |
-| **RIFE v4.22 Lite75** | Middle option between Lite50 and the standard Lite model, trading additional compute for improved interpolation quality. |
-| **RIFE v4.22 Lite** | Highest-compute of Neo's three bundled v4.22 Lite variants. RIFE generates intermediate images between neighboring frames for smoother motion. |
+| **NeoRIFE XS** | The lightest v1.6 variant. Try XS if a high multiplier misses the target frame rate.<br>`models/RIFE/NeoRIFE_v1_6_Lite50_fp16.onnx` |
+| **NeoRIFE S** | The middle v1.6 variant. Try S to compare GPU cost and moving edges against XS and the standard model.<br>`models/RIFE/NeoRIFE_v1_6_Lite75_fp16.onnx` |
+| **NeoRIFE** | The standard v1.6 model. Choose it when there is GPU headroom and compare the same shot with a lighter variant.<br>`models/RIFE/NeoRIFE_v1_6_fp16.onnx` |
+| **NeoRIFE 1.0** | Choose v1.0 to reproduce the look of a preset that used the earlier model.<br>`models/RIFE/NeoRIFE_fp16.onnx` |
 | **distilDRBA v2 Lite** | Anime-oriented interpolation. DRBA (Distance Ratio Based Adjuster) adjusts in-between frames using motion-distance ratios rather than simply treating every interval as uniform. It is useful when the goal is to preserve more of anime's held-frame / 2s-and-3s cadence instead of making all movement continuously smooth. |
 
-### Neo's RIFE variants
-
-```text
-Lite50 → Lite75 → Lite
-lighter                heavier
-faster                 higher-accuracy oriented
-```
-
-Raising interpolation from x2 toward x5 increases the number of generated frames and therefore increases GPU load.
+The current XS, S and standard presets use v1.6. Start with XS for the lightest option.
 
 ### RIFE vs DRBA
 
@@ -76,7 +71,7 @@ The normal Neo package can run ONNX through **DirectML**.
 
 Supported NVIDIA RTX GPUs can optionally use the separately distributed **TensorRT** backend pack. Performance differences vary by model.
 
-See [DirectML and TensorRT](DirectML-and-TensorRT).
+See [ONNX backends and optional packs](ONNX-Backends).
 
 ---
 

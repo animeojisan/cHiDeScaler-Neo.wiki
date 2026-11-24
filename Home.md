@@ -20,7 +20,7 @@
 - [Adding Custom Filters](Adding-Custom-Filters)
 
 ### Backends and performance
-- [DirectML and TensorRT](DirectML-and-TensorRT)
+- [ONNX backends and optional packs](ONNX-Backends)
 - [GPU Selection and Vulkan](GPU-Selection-and-Vulkan)
 - [Performance Tips](Performance-Tips)
 
@@ -36,9 +36,10 @@
 - Windows Graphics Capture (WGC)
 - GLSL / ONNX filter chains and presets
 - User-addable ONNX models and mpv-compatible GLSL shaders
+- Optional NeoRTX / NeoAMD / NeoARC backends
 - DirectML ONNX backend
 - Optional TensorRT backend for GeForce RTX 20 / 30 / 40 / 50 Series
-- RIFE / DRBA frame interpolation (x2–x5)
+- RIFE / DRBA frame interpolation (up to x15, including x2.5)
 - FPS limit / duplicate-frame reduction
 - Draw Stabilization / VSync / capture-resolution controls
 - GPU selection
