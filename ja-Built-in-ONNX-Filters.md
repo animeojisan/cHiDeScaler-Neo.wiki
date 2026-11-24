@@ -69,7 +69,7 @@ AnimeJaNai公式ではV3系列について、単純に「シャープにする�
 
 通常版NeoではONNXを **DirectML** で実行できます。
 
-対応NVIDIA RTX GPUでは、別途TensorRTバックエンドパックを導入することで **TensorRT** を利用できます。モデルによって速度差は異なります。
+GeForce RTX 30・40・50シリーズで対応モデルの処理速度を上げたい場合は、**NeoRTX** パックを選んでください。RTX 20シリーズではDirectMLのほか、対応モデルでTensorRTも使えます。
 
 詳しくは [ONNXバックエンドと追加パック](ja-ONNX-Backends) を参照してください。
 

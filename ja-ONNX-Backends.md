@@ -67,13 +67,13 @@ TensorRTエンジンは、使用するGPU、モデル、解像度、プロファ
 
 TensorRTで利用できないモデルは、使用中のNeoバージョンやモデル互換性に応じてDirectML経路を利用する場合があります。
 
-## どちらを使うべきか
+## GeForce RTXでの選び方
 
 互換性と手軽さを優先する場合は **DirectML**。
 
-対応NVIDIA RTX GPUでONNX処理速度を重視する場合は **NeoRTX/TensorRT** を試してください。
+**GeForce RTX 30・40・50シリーズで速度を優先するなら、NeoRTXが第一候補です。** 専用処理に対応したモデルでは、TensorRTより高速に処理できます。RTX 20シリーズではDirectMLを使い、さらに高速化したい場合は同じプリセットでTensorRTと比較してください。
 
-## 実測（RTX 5070Ti）
+## DirectMLとTensorRTの実測比較（RTX 5070 Ti）
 
 |フィルター|入力|DirectML|TensorRT|高速化|
 |-|-:|-:|-:|-:|

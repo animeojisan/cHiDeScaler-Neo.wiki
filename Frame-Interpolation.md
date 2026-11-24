@@ -48,4 +48,4 @@ Interpolation can be one of the heaviest operations in a chain. If it is too slo
 * Lower interpolation multiplier
 * Use a lighter interpolation model
 * Reduce other ONNX stages
-* Consider NeoRTX/TensorRT on supported NVIDIA GPUs
+* For supported RIFE and DRBA models on GeForce RTX 30, 40 or 50 series, select [NeoRTX](ONNX-Backends)

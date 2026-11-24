@@ -67,13 +67,13 @@ Do not assume an engine generated for one GPU can be copied to a different GPU g
 
 Models that cannot use the TensorRT path may use DirectML instead, depending on the current Neo build and model compatibility.
 
-## Which should I use?
+## Choosing a backend for GeForce RTX
 
 Use **DirectML** when compatibility and simplicity are most important.
 
-Try **NeoRTX/TensorRT** when you have a supported NVIDIA RTX GPU and need more ONNX performance.
+**For speed on GeForce RTX 30, 40 and 50 series, start with NeoRTX.** Its dedicated processing paths can run supported models faster than TensorRT. On RTX 20 series, start with DirectML and compare TensorRT on the same preset if you need more speed.
 
-## Benchmark Results (RTX 5070 Ti)
+## DirectML and TensorRT benchmark (RTX 5070 Ti)
 
 | Filter                          |    Input |  DirectML |  TensorRT |    Speedup |
 | ------------------------------- | -------: | --------: | --------: | ---------: |

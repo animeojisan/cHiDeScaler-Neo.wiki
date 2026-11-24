@@ -46,4 +46,4 @@ NeoRTX の対応するLite系モデルでは、ブースト中にカットを検
 * 補間倍率を下げる
 * 軽い補間モデルへ変更する
 * 他のONNX処理を減らす
-* 対応NVIDIA GPUではNeoRTX/TensorRTを検討する
+* GeForce RTX 30・40・50シリーズで対応するRIFE・DRBAモデルを使う場合は、[NeoRTX](ja-ONNX-Backends)を選ぶ

@@ -69,7 +69,7 @@ They target different interpolation aesthetics rather than being a simple qualit
 
 The normal Neo package can run ONNX through **DirectML**.
 
-Supported NVIDIA RTX GPUs can optionally use the separately distributed **TensorRT** backend pack. Performance differences vary by model.
+For faster processing of supported models on GeForce RTX 30, 40 and 50 series, choose the **NeoRTX** pack. RTX 20 series can use DirectML or, for compatible models, TensorRT.
 
 See [ONNX backends and optional packs](ONNX-Backends).
 

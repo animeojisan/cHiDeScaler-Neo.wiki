@@ -22,7 +22,7 @@
 
 6. **不要な高fps処理をしている場合はFPS上限を使う**
 
-7. **対応NVIDIA RTXではTensorRTを試す**
+7. **GeForce RTX 30・40・50シリーズでは、対応モデルの高速化にNeoRTXを選ぶ。** RTX 20シリーズではDirectMLまたはTensorRTを利用できます。[対応GPUとパックの導入方法](ja-ONNX-Backends)
 
 ## タスクマネージャーのGPU使用率について
 

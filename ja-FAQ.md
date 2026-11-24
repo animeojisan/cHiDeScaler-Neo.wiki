@@ -6,7 +6,7 @@
 はい。例）Core i3-9100のiGPUですと1080/24pキャプチャに`Anime4K_Restore_CNN_S`ひとつならコマ落ち無しで動作します。
 
 ## NVIDIA GPUが必須ですか？
-いいえ。標準のDirectML経路はより幅広いWindows GPUでの利用を想定しています。TensorRTはNVIDIA RTX向けのオプションです。
+いいえ。標準のDirectML経路はより幅広いWindows GPUでの利用を想定しています。GeForce RTX 30・40・50シリーズで対応モデルを高速化したい場合は、追加の[NeoRTXパック](ja-ONNX-Backends)が第一候補です。
 
 ## ONNX / GLSLを追加できますか？
 互換ONNXモデルとmpv互換GLSLシェーダーを追加できます。

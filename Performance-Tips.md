@@ -22,7 +22,7 @@ Real-time processing cost is determined by the entire chain, not only by the nam
 
 6. **Use an FPS limit when processing more source frames is unnecessary.**
 
-7. **Try TensorRT on supported NVIDIA RTX GPUs.**
+7. **For GeForce RTX 30, 40 and 50 series, choose NeoRTX to accelerate supported models.** On RTX 20 series, use DirectML or TensorRT. [Supported GPUs and pack installation](ONNX-Backends)
 
 ## GPU utilization can be misleading
 

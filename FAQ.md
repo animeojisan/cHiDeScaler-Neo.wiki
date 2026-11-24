@@ -6,7 +6,7 @@
 Yes. For example, on the integrated GPU of a Core i3-9100, a 1080p/24 fps capture can run Anime4K_Restore_CNN_S without frame drops.
 
 ## Does Neo require an NVIDIA GPU?
-No. The standard DirectML path targets broader Windows GPU compatibility. TensorRT is optional and NVIDIA RTX-specific.
+No. The standard DirectML path targets broader Windows GPU compatibility. For faster processing of supported models on GeForce RTX 30, 40 and 50 series, the optional [NeoRTX pack](ONNX-Backends) is the first choice.
 
 ## Can I add my own ONNX / GLSL filters?
 Compatible ONNX models and mpv-compatible GLSL shaders can be added.
