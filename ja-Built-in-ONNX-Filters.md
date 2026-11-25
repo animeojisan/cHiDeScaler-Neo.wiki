@@ -44,14 +44,14 @@ AnimeJaNai公式ではV3系列について、単純に「シャープにする�
 
 ## フレーム補間
 
-**NeoRIFEはアニメ・実写の両方に使えるフレーム補間モデルです。** 連続する2枚から途中の絵を推定し、カメラや被写体の移動を滑らかに見せます。XS・S・標準は、同じ映像に対して処理負荷を選ぶための区分です。
+**NeoRIFEは、アニメ・実写向けのフレーム補間モデルです。** フレームの間に新しい画像を生成し、カメラの移動や被写体の動きをより滑らかにします。補間時に字幕の文字や画面上のUIの輪郭がちらつきにくいのも特長です。
 
 | モデル | 用途 / 特徴 |
 |---|---|
-| **NeoRIFE XS** | v1.6の最軽量版。高倍率で目標fpsに届かない場合に。<br>`models/RIFE/NeoRIFE_v1_6_Lite50_fp16.onnx` |
-| **NeoRIFE S** | v1.6の中間モデル。XSと標準の間で、描画負荷と動く輪郭の見え方を比較したい場合に。<br>`models/RIFE/NeoRIFE_v1_6_Lite75_fp16.onnx` |
-| **NeoRIFE** | v1.6の標準モデル。GPUに余裕があり、同じ場面で軽量版と仕上がりを見比べたい場合に。<br>`models/RIFE/NeoRIFE_v1_6_fp16.onnx` |
-| **NeoRIFE 1.0** | 以前のプリセットと同じv1.0の描画を使いたい場合に。<br>`models/RIFE/NeoRIFE_fp16.onnx` |
+| **NeoRIFE XS** | v1.6の最軽量版。高倍率の補間でもGPU負荷を抑えやすいモデルです。<br>`models/RIFE/NeoRIFE_v1_6_Lite50_fp16.onnx` |
+| **NeoRIFE S** | v1.6の軽量版。処理負荷はXSと標準の中間です。<br>`models/RIFE/NeoRIFE_v1_6_Lite75_fp16.onnx` |
+| **NeoRIFE** | v1.6の標準版。3種類の中で最も演算量が多く、GPUに余裕のある環境向けです。<br>`models/RIFE/NeoRIFE_v1_6_fp16.onnx` |
+| **NeoRIFE 1.0** | 旧プリセットで使われているv1.0モデルです。<br>`models/RIFE/NeoRIFE_fp16.onnx` |
 | **distilDRBA v2 Lite** | アニメ向けフレーム補間。DRBA（Distance Ratio Based Adjuster）は、単純に全区間を均等に滑らかにするのではなく、アニメの動きの距離比を使って中間フレームを調整する方式です。2コマ・3コマ打ちのようなアニメ特有の動きを極端に“ヌルヌル”にしたくない場合に向きます。 |
 
 現行のXS・S・標準プリセットはv1.6を使用します。軽いモデルから試す場合はXSを選んでください。

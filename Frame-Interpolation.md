@@ -6,9 +6,9 @@ Neo supports frame-interpolation filters including RIFE and DRBA, with interpola
 
 ## Using NeoRIFE for animation and live action
 
-**Animation.** A slow background pan is a good shot for seeing how NeoRIFE smooths movement. When a drawing is held for two or three frames, interpolation can change the rhythm of the animation. Compare NeoRIFE and DRBA on the same cut to decide whether you prefer smoother travel or the timing of the held drawings.
+**Animation.** NeoRIFE smooths background pans while reducing flicker around overlaid subtitles and UI. DRBA is useful for preserving the timing of drawings held for two or three frames.
 
-**Live action.** Try a tracking shot or a car moving across the frame to judge motion smoothness. Also watch a hand passing in front of a face, or the background emerging from behind a subject. These regions are harder to estimate and can show doubled or distorted edges. Replay the same short shot at the same multiplier when comparing models.
+**Live action.** Tracking shots and subjects moving across the frame appear smoother. Edges can still distort when a moving object reveals a previously hidden area, such as a hand passing in front of a face.
 
 See the [built-in ONNX model table](Built-in-ONNX-Filters) for the preset choices.
 

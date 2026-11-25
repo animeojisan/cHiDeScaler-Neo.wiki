@@ -44,14 +44,14 @@ The upstream `vs_temporalfix` project describes TemporalFix as a post-filter tha
 
 ## Frame interpolation
 
-**NeoRIFE interpolates both animation and live-action footage.** It estimates intermediate images from two consecutive frames to smooth camera and subject motion. XS, S and standard give you a choice of processing cost for either type of footage.
+**NeoRIFE is a frame interpolation model for animation and live action.** It generates intermediate frames for smoother camera and subject motion while reducing flicker around subtitles and on-screen UI elements.
 
 | Model | Use / characteristics |
 |---|---|
-| **NeoRIFE XS** | The lightest v1.6 variant. Try XS if a high multiplier misses the target frame rate.<br>`models/RIFE/NeoRIFE_v1_6_Lite50_fp16.onnx` |
-| **NeoRIFE S** | The middle v1.6 variant. Try S to compare GPU cost and moving edges against XS and the standard model.<br>`models/RIFE/NeoRIFE_v1_6_Lite75_fp16.onnx` |
-| **NeoRIFE** | The standard v1.6 model. Choose it when there is GPU headroom and compare the same shot with a lighter variant.<br>`models/RIFE/NeoRIFE_v1_6_fp16.onnx` |
-| **NeoRIFE 1.0** | Choose v1.0 to reproduce the look of a preset that used the earlier model.<br>`models/RIFE/NeoRIFE_fp16.onnx` |
+| **NeoRIFE XS** | The lightest v1.6 variant, suited to high interpolation factors when GPU time is limited.<br>`models/RIFE/NeoRIFE_v1_6_Lite50_fp16.onnx` |
+| **NeoRIFE S** | A lightweight v1.6 variant with a processing cost between XS and standard.<br>`models/RIFE/NeoRIFE_v1_6_Lite75_fp16.onnx` |
+| **NeoRIFE** | The standard v1.6 variant. It has the highest compute cost of the three and suits GPUs with processing headroom.<br>`models/RIFE/NeoRIFE_v1_6_fp16.onnx` |
+| **NeoRIFE 1.0** | The original v1.0 model used by older presets.<br>`models/RIFE/NeoRIFE_fp16.onnx` |
 | **distilDRBA v2 Lite** | Anime-oriented interpolation. DRBA (Distance Ratio Based Adjuster) adjusts in-between frames using motion-distance ratios rather than simply treating every interval as uniform. It is useful when the goal is to preserve more of anime's held-frame / 2s-and-3s cadence instead of making all movement continuously smooth. |
 
 The current XS, S and standard presets use v1.6. Start with XS for the lightest option.
