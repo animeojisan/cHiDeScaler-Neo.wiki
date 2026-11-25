@@ -147,6 +147,23 @@ Neo's resize shaders expose a **0.25x–4.00x** scale control.
 | **Filmgrain** | Adds Gaussian-style film grain. Useful for restoring texture after strong denoising or for stylistic grain. |
 | **Filmgrain Smooth** | Smoother grain-pattern variant. |
 
+### cinegrain2 film looks
+
+cinegrain2 adds a fine grain texture to the picture. Try it on skin or backgrounds that look unusually smooth after denoising, or on flat areas of colour in animation. The six shaders vary both the size of the grain and where it appears across shadows, midtones and highlights. Choose one from `shaders/Filmgrain/` and toggle it on and off on the same shot.
+
+| Shader name (all use the `.glsl` extension) | Look and use |
+|---|---|
+| `cinegrain2-35mm-std` | Fine grain concentrated in the midtones. A starting point for subtle texture on skin and backgrounds. |
+| `cinegrain2-35mm-high` | Larger grain than 35mm standard, with more emphasis on the upper midtones. |
+| `cinegrain2-16mm-std` | Larger grain than the 35mm options, most prominent in the midtones. Try it when the grain should be noticeable. |
+| `cinegrain2-16mm-low` | The largest grain of the six. Retains grain in shadows and suppresses it in highlights. |
+| `cinegrain2-aliens` | Strong grain in darker areas with slightly softened edges. Try it on a night scene for a pronounced texture. |
+| `cinegrain2-flat` | Applies equal weighting across brightness zones. A starting point for tuning your own look. |
+
+Lower **`LEVEL`** if the grain is too strong, or **`GRAIN_SIZE`** if it looks too coarse. To change only part of the tonal range, adjust the corresponding gain from `GAIN_1` (black) through `GAIN_5` (white). `CHROMA` controls grain colour and `SOFTBLUR` softens the grain texture.
+
+[Original cinegrain2 project](https://github.com/mr-berndt/cinegrain2)
+
 ---
 
 ## Upstream references

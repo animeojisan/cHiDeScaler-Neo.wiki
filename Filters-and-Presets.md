@@ -2,6 +2,11 @@
 
 [English](Home) | [日本語](ja-Filters-and-Presets)
 
+- **ONNX** is a file format for trained AI models, which Neo uses for tasks such as upscaling video and generating intermediate frames.
+- **GLSL** is a programming language for processing images on the GPU, commonly used in Neo to upscale video with filters such as Anime4K and FSRCNNX, as well as to sharpen edges and add film grain.
+
+ONNX filters generally put more load on the GPU. Many GLSL filters are lightweight, but the workload for either type depends on the filter and the resolution it processes.
+
 ## Filter chain
 
 Neo applies filters in the order shown in the chain. Order can materially change both image quality and performance.
