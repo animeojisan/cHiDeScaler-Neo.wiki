@@ -40,6 +40,11 @@ Then play the stream and scale it with Neo as usual.
 ### Streamed anime shows combing (stripes)
 The video was made progressive without deinterlacing. Put **deint_swa** before the AI upscaler to blend the stripes away. See [Built-in GLSL Filters](Built-in-GLSL-Filters#deinterlacing).
 
+### YouTube video stutters even before scaling
+YouTube's **Ambient mode** (shown as 「シネマティック ライティング」 in Japanese; it lights up the area around the player in the video's colors) can be the cause. The glow is redrawn throughout playback, so on a 4K monitor in particular it makes the browser's own drawing heavy and the video drops frames before Neo even captures it.
+
+Click **⚙ (Settings)** at the bottom right of the player → **Ambient mode** → **Off**.
+
 ### Which preset should I use?
 Choose by source type and resolution. Good starting points: Anime4K Restore / AnimeJaNai HD for HD anime, SD Anime Σ for SD anime, SD Anime Ω for old cel anime and LaserDiscs, Live Action / Film for live action, Pixel-Perfect for pixel art. See the list in [Filters and Presets](Filters-and-Presets#standard-presets).
 

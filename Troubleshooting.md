@@ -39,6 +39,11 @@ While the source is fullscreen, the capture size setting is temporarily disabled
 
 See [Performance Tips](Performance-Tips) for more.
 
+### The source video stutters even before scaling (YouTube etc.)
+If the video drops frames even when Neo is not scaling, the browser's own drawing is the cause. Neo can only process the frames it receives, so a stuttering source still stutters after scaling.
+
+- On YouTube, open **⚙ (Settings)** in the player and turn **Ambient mode** **off**. It is especially heavy on 4K setups. See the [FAQ](FAQ#youtube-video-stutters-even-before-scaling).
+
 ### "The filter is overloaded." / "Insufficient performance. Scaling will stop."
 The filters are too heavy and processing cannot keep up. Switch to a lighter filter or lower the capture size. To disable only the automatic stop, turn **Load Detection** off (playback continues, but it stays heavy).
 
