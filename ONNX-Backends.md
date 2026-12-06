@@ -33,7 +33,7 @@ If you are new to Neo, try the presets with the main app alone (DirectML) first.
 
 ¹ Summary values from the main README. The gain depends on the model, input resolution and interpolation factor. This is not a ranking of the three vendors under identical conditions.
 
-² Intel Arc does not get along well with DirectML and is very slow there to begin with. NeoARC recovers the speed it could not reach before, so the factor is large. **It does not mean Arc is faster than RTX.**
+² Intel Arc does not get along well with DirectML and is very slow there to begin with. NeoARC lets Arc run at its real speed, so the factor is large. **It does not mean Arc is faster than RTX.**
 
 ---
 

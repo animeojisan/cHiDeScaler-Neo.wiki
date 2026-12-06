@@ -17,9 +17,9 @@ Each filter has a resolution where it works best. **Anime4K Restore**, for examp
 
 If your PC is struggling, lowering the capture size prevents dropped frames.
 
-### Stretched pictures cannot be recovered
+### Filters work poorly on stretched pictures
 
-A picture that the game or player has already stretched is hard to recover, even with filters. Here is a visual novel that renders at about 720p:
+Filters work poorly on a picture that the game or player has already stretched; it stays soft. Here is a visual novel that renders at about 720p:
 
 ![Capture size comparison](images/compare-capture-size.jpg)
 
