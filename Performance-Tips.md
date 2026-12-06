@@ -22,13 +22,23 @@ Real-time processing cost is determined by the entire chain, not only by the nam
 
 6. **Use an FPS limit when processing more source frames is unnecessary.**
 
-7. **For GeForce RTX 30, 40 and 50 series, choose NeoRTX to accelerate supported models.** On RTX 20 series, use DirectML or TensorRT. [Supported GPUs and pack installation](ONNX-Backends)
+7. **Use the dedicated backend for your GPU.**  
+   NeoRTX for GeForce RTX 30/40/50, NeoAMD for Radeon RX 9000, NeoARC for Intel Arc. RTX 20 series can use DirectML or TensorRT. [Supported GPUs and pack installation](ONNX-Backends)
+
+8. **Turn on Boost for frame interpolation at x2.5 and above.**  
+   The higher the factor, the bigger the effect; at x15 GPU load can drop dramatically. [Frame Interpolation](Frame-Interpolation#boost)
+
+9. **Hide the GUI and the control panel while watching.**  
+   This removes the GUI's drawing load and makes playback more stable. Fullscreen also tends to be smoother than windowed.
+
+10. **Watch the processing resolution on 4K / 1440p monitors.**  
+    Filtering a 4K fullscreen picture processes about 4x the pixels of FHD. [Upscaling](Upscaling#careful-with-4k--1440p-monitors)
 
 ## GPU utilization can be misleading
 
 A low percentage in Windows Task Manager does not necessarily mean the GPU has large usable performance headroom.
 
-Modern GPUs dynamically change core and memory clocks. A light shader may show the same percentage as a heavier workload while running at much lower clocks.
+Modern GPUs dynamically change core and memory clocks. A light GLSL pass may show 25% at low clocks while a heavy ONNX model shows 25% at high clocks: the same percentage, very different actual work.
 
 Different GPU engines can also be reported separately.
 

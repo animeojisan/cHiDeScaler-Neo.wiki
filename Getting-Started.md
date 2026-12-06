@@ -5,40 +5,84 @@
 ## Requirements
 
 - Windows 10 / Windows 11 (64-bit)
-- A GPU supported by the processing path you want to use
-- A source application/window that can be captured by Windows Graphics Capture
+- A GPU that supports DirectX 12 (DirectML). Integrated GPUs (iGPU) can run the lighter filters
+- A window that Windows Graphics Capture can capture (media players, browsers, games and so on)
 
-The normal package is designed for portable use and does not require a traditional system-wide installation.
+For more speed you can add a pack for your GPU later (NeoRTX / NeoAMD / NeoARC / TensorRT). Check that the main app works on its own first.
 
-## Installation
+---
 
-1. Download the latest package from [Releases](https://github.com/animeojisan/cHiDeScaler-Neo/releases).
-2. Extract it to a normal writable folder.
-3. Keep the included folder structure intact.
-4. Run `cHiDeScaler-Neo.exe`.
+## Download and launch
 
-Do not move only the EXE away from the rest of the package. Presets can reference included models, shaders, backends, and configuration files.
+There is nothing to install.
 
-## Basic workflow
+1. Open the [GitHub Releases](https://github.com/animeojisan/cHiDeScaler-Neo/releases). The top entry (**Latest**) is the newest version.
+2. Under **Assets**, download `cHiDeScaler-Neo-vX.X.X.zip`.
+   - The `...Backend-Pack.zip` files are optional speed-up packs. Neo works without them, so you do not need them at first.
+3. Right-click the ZIP → "Extract All", and extract it to any writable folder.
+4. Double-click `cHiDeScaler-Neo.exe` in the extracted folder.
 
-1. Open the player, browser, capture application, game, or other source window.
-2. Start cHiDeScaler-Neo.
-3. Select the window you want to process.
-4. Select a preset or build a filter chain manually.
-5. Adjust capture resolution and output options if necessary.
-6. Start processing.
-7. Stop processing when you are finished.
+> **Keep the folder layout as it is.** Presets refer to `models`, `shaders`, `backends` and other folders next to the EXE. Moving only the EXE somewhere else breaks it.
 
-## First test
+### Desktop shortcut
 
-Start with a light preset. Confirm that capture, input handling, and display are working correctly before enabling a heavy ONNX model or high-multiplier interpolation.
+Right-click `cHiDeScaler-Neo.exe` → "Show more options" → "Send to" → "Desktop (create shortcut)".
 
-If the result is too slow, see [Performance Tips](Performance-Tips).
+---
+
+## Basic usage
+
+![Basic GUI](images/gui-basic-en.png)
+
+1. Open the window you want to enhance (a media player, a browser, etc.).
+2. Start Neo and **click the window you want to scale**. Its name appears under **Target**.
+3. Pick a preset. Light presets such as **Anime4K Restore S** or **FSRCNNX** are a good start.
+4. Click **Scale** (or press **Ctrl+Alt+Z**). The filtered picture appears.
+5. To finish, click **Stop** on the control panel at the top center of the screen, or press **Ctrl+Alt+Z** again.
+
+While scaling, you can keep using the source window with the mouse (play, pause, seek and so on).
+
+### Three settings worth knowing first
+
+| Setting | In short | More |
+|---|---|---|
+| **Display: Fullscreen / Windowed** | Scale to the full screen, or into a window of any size | [Interface and Controls](Interface-and-Controls) |
+| **Capture size** | The resolution Neo captures at before filtering. It affects quality and load more than anything else | [Upscaling](Upscaling#capture-size-decides-the-quality) |
+| **Frame interpolation** | Generates in-between frames (x2.5, x5 and so on) for smoother motion | [Frame Interpolation](Frame-Interpolation) |
+
+### Tips for the first run
+
+- Start with a light preset and check that capture, display and mouse input all work.
+- Then try heavier ONNX filters (AnimeJaNai and others) and higher interpolation factors.
+- If it gets heavy, see [Performance Tips](Performance-Tips).
+- If a paid streaming service shows a black screen, see the [FAQ](FAQ#paid-streaming-video-is-black).
+
+---
+
+## Optional: add a backend pack
+
+The right pack for your GPU makes ONNX filters and frame interpolation several times faster.
+
+| GPU | Pack | Copy into |
+|---|---|---|
+| GeForce RTX 30 / 40 / 50 | NeoRTX-Backend-Pack | `backends\neortx\` |
+| Radeon RX 9000 (RDNA 4) | NeoAMD-Backend-Pack | `backends\neoamd\` |
+| Intel Arc A / B | NeoArc-Backend-Pack | `backends\neoarc\` |
+
+Copy the **contents of the ZIP**, not the folder itself, or Neo will not detect it. See [ONNX Backends and Optional Packs](ONNX-Backends).
+
+---
 
 ## Updating
 
-For a portable update, it is safest to extract a new version into a separate folder first. Back up your custom presets, shaders, models, and settings before replacing files.
+Neo is portable, so the safest way is to extract the new version to a separate folder, check it, and then switch over.
 
-## Uninstallation
+- Your presets are stored in `presets.json` and your settings in `settings.json`. Copy them to the new folder to keep them.
+- Copy any models, shaders or backend packs (the contents of `backends`) you added yourself, as needed.
+- When a small fix is announced as "replace only `cHiDeScaler-Neo.exe`", replacing the EXE is enough.
 
-Close the application, then delete the entire `cHiDeScaler-Neo` folder to complete the uninstallation.
+## Uninstalling
+
+Quit Neo and delete the `cHiDeScaler-Neo` folder. Neo uses no installer and writes nothing to system folders.
+
+If you turned on **Start in notification area** (auto-start at Windows sign-in), turn it off first.

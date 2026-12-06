@@ -71,9 +71,17 @@ UL is not automatically the best practical choice. At high input resolutions, la
 | **Adaptive Sharpen** | 1x | Adaptively sharpens primarily blurred edges while minimizing the increase of noise, ringing, and banding compared with conventional sharpening methods.|
 | **aWarpSharp2 RT** | 1x | Warp-based line tightening. Useful for thick or soft anime outlines. |
 | **aWarpSharp3 RT** | 1x | Another aWarpSharp implementation; used by several Neo anime presets to tighten line work. |
-| **kvarpline RT** | 1x | Warp/line-shape correction filter. Best used conservatively because high strength can visibly alter shapes. |
+| **kwarpline RT** | 1x | Warp/line-shape correction filter. Best used conservatively because high strength can visibly alter shapes. |
 | **GEGL Unsharp Mask RT** | 1x | Conventional unsharp masking with radius/amount/threshold controls. |
 | **Sharpen Complex V2 RT** | 1x | More complex sharpening pass for finer control than a basic unsharp mask. |
+
+### Comparing sharpeners
+
+![Sharpener comparison](images/compare-sharpen.jpg)
+
+- **Live action:** adaptive sharpen gives the most natural added detail. complexV2 emphasizes even fine detail (noise becomes slightly more visible). GEGL suits high resolutions: **apply it after upscaling** and the white edge halos become thin and subtle.
+- **Anime:** FineSharp (keeps line thickness, rarely picks up noise) or warp-type filters such as aWarpSharp3 and kwarpline (tighten and thin lines) are recommended. Warp-type filters change live action very little.
+- Stacking too many sharpeners makes edges glare. Start with one or two.
 
 ---
 
@@ -110,6 +118,13 @@ Neo's resize shaders expose a **0.25x–4.00x** scale control.
 |---|---:|---|
 | **deint_swa** | 1x | Lightweight single-frame GLSL deinterlacer for reducing combing. It is not the same as a temporal multi-frame deinterlacer. |
 
+![deint_swa comparison](images/compare-deint-swa.jpg)
+
+Video that was made progressive without deinterlacing (surprisingly common even on paid streaming services) shows combing stripes wherever things move. deint_swa is a very light shader that blends neighboring lines to smooth them out.
+
+- Apply it **before the AI upscaler**. Applied first, the AI will not draw the stripes in.
+- It softens video that has no combing slightly, so use it only on shows that show stripes.
+
 ---
 
 ## CRT
@@ -137,6 +152,16 @@ Neo's resize shaders expose a **0.25x–4.00x** scale control.
 | **HQx Lite RT** | x2–x10 | Adjustable lighter HQx-style scaler. |
 | **OmniScale RT** | Variable | Edge/corner-aware pixel-art upscaler targeting the requested output size. |
 | **Pixellate RT** | Variable | Pixel-art upsampling that can also intentionally create a pixelated/mosaic look. |
+
+### Pixel-Perfect in action
+
+![Pixel-Perfect comparison](images/compare-pixel-perfect.jpg)
+
+Enlarging 3x with Neo's standard Spline36 blurs the pixel boundaries and the whole picture looks soft. FSRCNNX is sharper but leaves fringing on edges, and Anime4K rounds the corners and breaks the pixel shapes. Only **Pixel-Perfect** enlarges each pixel to exactly 3×3 screen pixels and keeps the corners square.
+
+- It enlarges by the largest integer factor that fits the screen and fills the rest with black (640x360 is exactly 3x on 1080p). GPU load is almost zero.
+- **Set the capture size to the same resolution as the source** (for example 640x360). Choosing 1280x720 makes the source stretch the picture, which blurs it and limits the integer factor to 1x.
+- With **Auto**, show the source window at **native size (1:1)**. Stretching it to 1.5x or similar makes the pixel widths uneven.
 
 ---
 

@@ -1,82 +1,158 @@
-# ONNX backends and optional packs
+# ONNX Backends and Optional Packs
 
 [English](Home) | [日本語](ja-ONNX-Backends)
 
-The backend runs AI filters and frame interpolation on your GPU. Start with **DirectML**, which comes with Neo. If a preset runs slowly, use the table below to find an optional pack for your GPU.
+A **backend** is the part that runs ONNX filters (AI upscaling and frame interpolation). Besides the standard **DirectML**, Neo offers three backends built specifically for each GPU vendor.
 
-## Supported GPUs and expected speed
+![NeoRTX / NeoAMD / NeoARC](images/backends-cards.png)
 
-| Backend | Requirements for the public pack | Approximate speedup over DirectML¹ |
+---
+
+## DirectML vs dedicated backends
+
+| | DirectML (standard) | NeoRTX / NeoAMD / NeoARC (optional packs) |
 |---|---|---|
-| **NeoRTX** | NVIDIA CUDA targets `sm_80`, `sm_86`, `sm_89` and `sm_120`. GeForce targets include RTX 30, 40 and 50 series. For RTX 20 series, use DirectML or the TensorRT option below. | 3× |
-| **NeoAMD** | AMD RDNA 4 targets `gfx1200` and `gfx1201`. Tested on RX 9060 XT (`gfx1200`); the pack also contains code for `gfx1201`. | 1.5–2× |
-| **NeoARC** | Select an Intel adapter whose Windows GPU name contains “Arc”. Automatic selection requires a single Arc candidate. Select the adapter explicitly if several are present. | 5× |
+| GPUs | Works on any GPU; built into Windows | Each made for its own GPU family |
+| Setup | Included. Works out of the box | Download the pack from Releases and copy it in |
+| Speed | Baseline | Several times faster on supported models |
+| Unsupported models | — | **Fall back to DirectML automatically**, so they still work |
 
-¹ These are the project’s [README figures](https://github.com/animeojisan/cHiDeScaler-Neo#readme). Workloads differ across vendors. The model, input resolution, multiplier and choice of execution path all affect the result.
+If you are new to Neo, try the presets with the main app alone (DirectML) first. If it feels heavy, add the pack for your GPU.
 
-## Installing the pack and checking model support
+---
 
-Extract the **contents of the runtime pack** into the directory below, relative to the Neo executable, then restart Neo.
+## Which one should I install?
 
-| Directory | Files to check if the backend is missing in the GUI |
+| Your GPU | Recommended | Speed vs DirectML (approx.)¹ |
+|---|---|---|
+| **GeForce RTX 30 / 40 / 50** | **NeoRTX** | about 3x |
+| **Radeon RX 9000 (RDNA 4)** | **NeoAMD** | about 1.5–2x |
+| **Intel Arc A / B** | **NeoARC** | about 5x² |
+| GeForce RTX 20 | DirectML, or TensorRT | TensorRT: about 1.6–2.3x depending on the model |
+| Other GPUs / iGPUs | DirectML | — |
+
+¹ Summary values from the main README. The gain depends on the model, input resolution and interpolation factor. This is not a ranking of the three vendors under identical conditions.
+
+² Intel Arc does not get along well with DirectML and is very slow there to begin with. NeoARC recovers the speed it could not reach before, so the factor is large. **It does not mean Arc is faster than RTX.**
+
+---
+
+## Installing (NeoRTX / NeoAMD / NeoARC)
+
+1. Open [Releases](https://github.com/animeojisan/cHiDeScaler-Neo/releases) and download the `...-Backend-Pack.zip` for your GPU from **Assets**.
+2. Right-click the ZIP → "Extract All".
+3. Open the extracted folder and **select and copy everything inside it**.
+4. Paste it into the matching folder inside Neo's `backends` folder.
+
+| Pack | Paste into | What should be directly inside when correct |
+|---|---|---|
+| NeoRTX-Backend-Pack | `backends\neortx\` | `backend.json`, `neo_rtx_backend.dll`, `models` folder |
+| NeoAMD-Backend-Pack | `backends\neoamd\` | `backend.json`, `neo_amd_backend.dll`, `models` folder |
+| NeoArc-Backend-Pack | `backends\neoarc\` | `runtime` folder (containing `openvino_c.dll`) |
+
+> **Copying the folder itself will not be detected.** Put the contents in directly so you do not end up one level too deep, like `backends\neortx\NeoRTX-Backend-Pack\...`.
+
+5. Restart Neo and, in the Full layout, **check** **NeoRTX** (or NeoAMD / NeoARC). Processing switches to the dedicated backend immediately.
+
+### Checking the effect
+
+Turn on **Stats** and compare the ONNX filter times. An example from the author's PC (with an RTX GPU):
+
+| Filter | DirectML | NeoRTX |
+|---|---:|---:|
+| TemporalFix | 12.9 ms | **3.3 ms** |
+| ToHeart 35mm | 16.4 ms | **3.3 ms** |
+| Total | 29 ms, delay 1 frame | **11 ms, delay 0 frames** |
+
+About 4–5x per filter. The time saved lets you try heavier filters and higher interpolation factors.
+
+---
+
+## NeoRTX (GeForce RTX 30 / 40 / 50)
+
+- Dedicated processing built for NVIDIA CUDA `sm_80`, `sm_86`, `sm_89` and `sm_120`. On GeForce this means the RTX 30, 40 and 50 series.
+- Supported RIFE (NeoRIFE), DRBA, TemporalFix and the main upscaling models have dedicated paths. Other ONNX models run on the main app's DirectML.
+- Supports high-factor Boost and scene-change detection.
+- The first choice for speed on RTX 30 / 40 / 50. Faster than TensorRT on supported models.
+
+**Measured (RTX 5070 Ti, NeoRIFE v1.6, 1920×1080):** time per frame pair at x5 / x15 — XS **3.230 / 4.320 ms**, S **4.665 / 5.830 ms**, standard **6.455 / 7.915 ms** (median of 4 runs).
+
+## NeoAMD (Radeon RX 9000 / RDNA 4)
+
+- Dedicated processing for AMD RDNA 4 `gfx1200` and `gfx1201`. Measured on an RX 9060 XT (`gfx1200`).
+- Needs a HIP environment usable on the selected GPU. The pack tries ROCm 10 first, then ROCm 7.2 automatically. If neither works, Neo stays on DirectML.
+- **NeoAMD** appears in the GUI only when a compatible pack and a supported GPU are found.
+
+**Measured (RX 9060 XT, NeoRIFE v1.6, 1280×720):** XS **4.26 ms** (DirectML 15.78 ms), S **5.52 ms** (19.22 ms), standard **6.69 ms** (28.13 ms).
+
+## NeoARC (Intel Arc A / B)
+
+- Dedicated processing that bundles the OpenVINO runtime for Intel GPUs.
+- Works on Intel adapters whose name contains "Arc". With GPU selection on **Auto**, there must be exactly one Arc candidate; if there are several, select the GPU explicitly.
+- Unsupported models and failures fall back to DirectML.
+
+**Measured:** NeoRIFE XS at 720p, 24 fps input at x10 — about **13 ms** per pair, **210–225 fps** displayed (target 240 fps).
+
+---
+
+## TensorRT (GeForce RTX 20 / 30 / 40 / 50)
+
+TensorRT is an optional backend for supported NVIDIA GeForce RTX GPUs. It is distributed as a separate pack to keep the main app small.
+
+1. Download and extract `Neo-TensorRT-Backend-Pack-...-Part1-of-2.zip` and `Part2-of-2.zip`.
+2. Put the pack contents in `backends\tensorrt\`. Check that `backends\tensorrt\backend.json` exists.
+3. Restart Neo and check **TensorRT** in the Full layout.
+
+- TensorRT engines are built on your PC for each combination of GPU, model and resolution. **The first run takes a while.**
+- Engines built on a different GPU generation cannot be copied over.
+- Models TensorRT cannot run are processed by DirectML.
+- While using TensorRT, adjust crop values on DirectML first and then save them to the preset.
+
+**DirectML vs TensorRT (RTX 5070 Ti)**
+
+| Filter | Input | DirectML | TensorRT | Speed-up |
+|---|---:|---:|---:|---:|
+| AnimeJaNai HD V3.1 Performance | 854×480 | ~3.83 ms | ~2.33 ms | **~1.64x** |
+| AnimeJaNai SD V1 beta34 Compact | 640×480 | ~10.58 ms | ~4.70 ms | **~2.25x** |
+| RIFE v4.22 Lite | 1280×720 | ~28.21 ms | ~12.36 ms | **~2.28x** |
+
+On RTX 30 / 40 / 50, try NeoRTX first. On RTX 20, compare TensorRT with the same preset if you want more speed.
+
+---
+
+## Filter packs
+
+Separate from backends, there are optional packs that add filters.
+
+### MVUtensils-Neo (temporal denoise)
+
+A temporal denoiser (MDegrain-style) that uses motion vectors to reference neighboring frames and reduce noise.
+
+1. Extract `MVUtensils-Backend-Pack.zip` and place the **`MVUtensils-Neo` folder** inside as `backends\MVUtensils-Neo\`.
+2. Once it passes the check, **MVUtensils-Neo** appears in the **+ Add Filter** list. Add, reorder, toggle and save it in presets like any other filter.
+
+- Defaults: radius=4, 16x16 blocks, 8x8 overlap, pel=2, 8-bit. radius ranges from 1 to 25; higher values increase delay, CPU load and memory use.
+- No Python install, PATH change or registry change is needed.
+
+### DLSSNR (RTX 50, experimental)
+
+Experimental image processing using NVIDIA DLSS Neural Rendering (DLSS 5). For supported RTX 50 GPUs; applied before frame interpolation.
+
+- Needs a separate pack. NVIDIA's DLSSNR runtime DLLs are not bundled with Neo.
+- Check **DLSSNR** in the GUI to use it. The ✎ button adjusts strength and other values, which you can store with **Save**.
+- DLSSNR on/off is not stored in regular presets. Enable it manually when you want it.
+- Normal DirectML / TensorRT / NeoAMD / GLSL / capture operation does not need any NVIDIA DLSS/NGX files.
+
+---
+
+## Troubleshooting
+
+| Symptom | What to check |
 |---|---|
-| `backends/neortx/` | `backend.json` and `neo_rtx_backend.dll` directly inside |
-| `backends/neoamd/` | `backend.json` and `neo_amd_backend.dll` directly inside |
-| `backends/neoarc/` | `runtime/openvino_c.dll` inside the directory. Neo checks this file and the selected GPU for NeoARC. |
+| NeoRTX / NeoAMD / NeoARC does not appear in the GUI | Are the pack contents **directly** inside `backends\neortx\` etc. (not the whole folder)? Is the GPU supported? Did you restart Neo? |
+| Checking it does not make things faster | Look at each filter line in **Stats**. Unsupported models run on DirectML |
+| NeoAMD cannot be used | Is it RDNA 4 (RX 9000)? Is the GPU driver up to date? |
+| NeoARC cannot be selected | Select the Arc GPU explicitly in GPU selection (PCs with several GPUs) |
+| TensorRT does not appear or does not work | Does `backends\tensorrt\backend.json` exist? The cause is recorded in `cHiDeScaler-Neo.log` |
 
-NeoRTX uses CUDA kernels and NeoAMD uses RDNA 4 kernels for supported RIFE, DRBA and TemporalFix models. Both reuse the host DirectML runtime for general ONNX execution. NeoAMD requires a working HIP environment for the selected GPU. The pack probes ROCm 10 first and then tries 7.2 if necessary. NeoARC includes the OpenVINO runtime for Intel GPU inference.
-
-## Measured examples
-
-- **NeoRTX / RTX 5070 Ti** — NeoRIFE v1.6 at 1920×1080, using 48 consecutive synthetic input pairs. At x5 and x15 respectively, XS took **3.230 and 4.320 ms**, S **4.665 and 5.830 ms**, and standard **6.455 and 7.915 ms**. These are backend times per pair, aggregated from four trial medians.
-- **NeoAMD / RX 9060 XT** — In the NeoRIFE v1.6 benchmark at 1280×720, the input pair changed each time. Median times were **4.26 ms** for XS (DirectML 15.78 ms), **5.52 ms** for S (19.22 ms) and **6.69 ms** for standard (28.13 ms).
-- **NeoARC** — A playback test using Lite50 at 720p, 24 fps input and x10 recorded about **13 ms** of computation per pair and **210–225 fps** presented against a 240 fps target. The record does not identify a GPU SKU, so it cannot predict performance across Arc devices.
-
-To compare backends on your PC, keep the GPU, clip, preset and multiplier fixed and switch between DirectML and the dedicated backend. Capture and VSync waits can also affect the presentation rate shown in Stats.
-
-## DirectML
-
-DirectML is the standard ONNX backend in the normal Neo package. It is intended to provide broad Windows GPU compatibility.
-
-For most users, start with DirectML.
-
-## TensorRT
-
-TensorRT is an optional backend for supported NVIDIA GeForce RTX GPUs.
-
-Current Neo backend design targets:
-
-- RTX 20 Series
-- RTX 30 Series
-- RTX 40 Series
-- RTX 50 Series
-
-The TensorRT backend is distributed separately so that the normal Neo package can remain small and simple.
-
-## Installing the TensorRT backend pack
-
-Extract the TensorRT pack. Copy its contents into `backends/tensorrt/` under the folder containing `cHiDeScaler-Neo.exe`. After copying, check that `backends/tensorrt/backend.json` exists.
-
-## Engine generation
-
-TensorRT engines are generated on the user's PC for a specific combination of GPU, model, resolution, and profile. The first run can therefore take longer.
-
-Do not assume an engine generated for one GPU can be copied to a different GPU generation.
-
-## Fallback
-
-Models that cannot use the TensorRT path may use DirectML instead, depending on the current Neo build and model compatibility.
-
-## Choosing a backend for GeForce RTX
-
-Use **DirectML** when compatibility and simplicity are most important.
-
-**For speed on GeForce RTX 30, 40 and 50 series, start with NeoRTX.** Its dedicated processing paths can run supported models faster than TensorRT. On RTX 20 series, start with DirectML and compare TensorRT on the same preset if you need more speed.
-
-## DirectML and TensorRT benchmark (RTX 5070 Ti)
-
-| Filter                          |    Input |  DirectML |  TensorRT |    Speedup |
-| ------------------------------- | -------: | --------: | --------: | ---------: |
-| AnimeJaNai HD V3.1 Performance  |  854×480 |  ~3.83 ms |  ~2.33 ms | **~1.64×** |
-| AnimeJaNai SD V1 beta34 Compact |  640×480 | ~10.58 ms |  ~4.70 ms | **~2.25×** |
-| RIFE v4.22 Lite                 | 1280×720 | ~28.21 ms | ~12.36 ms | **~2.28×** |
+See also [Troubleshooting](Troubleshooting).

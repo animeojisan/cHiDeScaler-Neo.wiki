@@ -18,10 +18,25 @@ ONNXは主にAIアップスケーリング、映像復元、時間軸安定化�
 | **AnimeJaNai V2L1 x2** | x2 | AnimeJaNaiの旧V2系軽量モデル。V2系列はV1より元絵への忠実度を重視し、過剰シャープや線の黒化、ディテール消失を抑える方向で開発されました。Neoでは一部のSDアニメ向けチェーンに使用しています。 |
 | **cHiDeNoise Compact V1** | x1 | 地上/BSデジタル放送のMPEG2ノイズ除去に特化したモデル。UltraCompactよりノイズ除去・復元力を重視する代わりに負荷が高めです。 |
 | **cHiDeNoise UltraCompact V1.1** | x1 | cHiDeNoiseの軽量版。Compactよりリアルタイム性を優先。細かな復元・ノイズ除去精度はCompactより控えめですが、負荷が軽減され扱いやすいモデルです。 |
+| **S-VideoNeo** | x1 | コンポジット接続で録った映像を、S端子で録ったように修復するモデル。輪郭の虹色のにじみ、ドット妨害、クロスカラーなどコンポジット特有のノイズを除去し、色や線などの元の情報はなるべくそのまま残します。640x480や854x480など **縦480の映像** に効果的。副作用が少ないのでアップスケールの前処理にぴったりです。 |
 | **ToHeart 35mm Compact V1.1** | x2 | 90年代のフィルム制作アニメを中心に、35mmフィルムらしい情報量を残しながら復元・2倍化する目的のモデル。作者説明では、軽いクロスカラーノイズ、ハロー、リンギング、インターレース解除ミス等への対応を意識し、元情報を極力残す方向で制作されています。ToHeart以外の90年代フィルム制作アニメ、状態の良いDVD等にも向きます。 |
 | **LosOdy X360 Compact V2** | x2 | Neoに搭載されているXBOX 360 / PS3世代の720p系素材向け復元・アップスケールモデル。Compact版は品質側のモデルです。 |
 | **LosOdy X360 UltraCompact V1** | x2 | LosOdy360の軽量版。720pのX360 / PS3系素材で、Compactより負荷を抑えたい場合向けです。 |
 | **umzi mahou RTMoSR** | x2 | Neoでは **HD Anime** 用プリセットに採用している非常に軽量なRTMoSR系2倍モデル。高負荷なCompact系モデルを使わずに軽くHDアニメを補正・拡大したい場合の選択肢です。 |
+
+### cHiDeNoise の効果
+
+地デジ・BS放送のMPEG2圧縮ノイズに特化したノイズ除去です。質の悪いエンコーダーでブロック状に崩れたフレームを修復します。実写・アニメの両方に対応し、1920x1080や1440x1080の放送解像度で効果的です。cHiDeScaler-Neo の名前の「cHiDe」はこのcHiDeNoiseが由来です。
+
+![cHiDeNoise](images/compare-chidenoise.jpg)
+
+崩れていた輪郭や色がきれいに整い、空のブロック崩れや輪郭周りのモスキートノイズも消えています。ただし負荷はかなり高めで、RTX 5070 Ti・NeoRTXでも1080pの1コマに約23msかかります（24fpsなら間に合いますが、60fpsの映像は追いつきません）。GPUに余裕がないときは UltraCompact を試してください。
+
+### S-VideoNeo の効果
+
+![S-VideoNeo](images/compare-svideoneo.jpg)
+
+木組みの線にまとわりつく虹色のノイズが消え、屋根や壁の質感はそのまま残っています。レーザーディスクやビデオテープをコンポジット接続で取り込んだ映像の前処理に向いています。
 
 ### AnimeJaNai V3.1 Standard / Sharpについて
 
@@ -51,7 +66,7 @@ AnimeJaNai公式ではV3系列について、単純に「シャープにする�
 | **NeoRIFE XS** | v1.6の最軽量版。高倍率の補間でもGPU負荷を抑えやすいモデルです。<br>`models/RIFE/NeoRIFE_v1_6_Lite50_fp16.onnx` |
 | **NeoRIFE S** | v1.6の軽量版。処理負荷はXSと標準の中間です。<br>`models/RIFE/NeoRIFE_v1_6_Lite75_fp16.onnx` |
 | **NeoRIFE** | v1.6の標準版。3種類の中で最も演算量が多く、GPUに余裕のある環境向けです。<br>`models/RIFE/NeoRIFE_v1_6_fp16.onnx` |
-| **NeoRIFE 1.0** | 旧プリセットで使われているv1.0モデルです。<br>`models/RIFE/NeoRIFE_fp16.onnx` |
+| **NeoRIFE 1.0** | 旧版。リミテッドアニメでの学習を強化し、ヌルヌル感は控えめな代わりに字幕が特に安定しています。<br>`models/RIFE/NeoRIFE_fp16.onnx` |
 | **distilDRBA v2 Lite** | アニメ向けフレーム補間。DRBA（Distance Ratio Based Adjuster）は、単純に全区間を均等に滑らかにするのではなく、アニメの動きの距離比を使って中間フレームを調整する方式です。2コマ・3コマ打ちのようなアニメ特有の動きを極端に“ヌルヌル”にしたくない場合に向きます。 |
 
 現行のXS・S・標準プリセットはv1.6を使用します。軽いモデルから試す場合はXSを選んでください。
@@ -67,9 +82,7 @@ AnimeJaNai公式ではV3系列について、単純に「シャープにする�
 
 ## バックエンドについて
 
-通常版NeoではONNXを **DirectML** で実行できます。
-
-GeForce RTX 30・40・50シリーズで対応モデルの処理速度を上げたい場合は、**NeoRTX** パックを選んでください。RTX 20シリーズではDirectMLのほか、対応モデルでTensorRTも使えます。
+通常版NeoではONNXを **DirectML** で実行します。GPUに合った追加パック（GeForce RTX 30/40/50 は **NeoRTX**、Radeon RX 9000 は **NeoAMD**、Intel Arc は **NeoARC**）を入れると、対応モデルが数倍速くなります。RTX 20シリーズではDirectMLのほか、対応モデルでTensorRTも使えます。
 
 詳しくは [ONNXバックエンドと追加パック](ja-ONNX-Backends) を参照してください。
 

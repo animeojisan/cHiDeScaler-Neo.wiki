@@ -2,50 +2,102 @@
 
 [English](Home) | [日本語](ja-Frame-Interpolation)
 
-Neo supports frame-interpolation filters including RIFE and DRBA, with interpolation multipliers of x2, x2.5 and x3 through x15 in supported configurations.
+Frame interpolation creates new in-between frames between the original ones to make motion smoother. Neo supports NeoRIFE and DRBA, with factors of **x2, x2.5 and x3 to x15**.
 
-## Using NeoRIFE for animation and live action
+---
 
-**Animation.** NeoRIFE smooths background pans while reducing flicker around overlaid subtitles and UI. DRBA is useful for preserving the timing of drawings held for two or three frames.
+## How to use it
 
-**Live action.** Tracking shots and subjects moving across the frame appear smoother. Edges can still distort when a moving object reveals a previously hidden area, such as a hand passing in front of a face.
+1. Pick a preset ending in **FG** (for example `NeoRIFE FG`), or add an interpolation model to the filter chain.
+2. Choose the factor under **Frame interpolation** in the GUI.
+3. At high factors (x2.5 and above), turn on **Boost** for a large speed-up.
+4. Use it with **VSync off**. Turning off vertical sync in your GPU driver is also recommended.
 
-See the [built-in ONNX model table](Built-in-ONNX-Filters) for the preset choices.
+Even on a 60 Hz monitor, x5 for 120 fps or x10 for 240 fps gives a noticeably smoother viewing experience.
 
-Higher multipliers increase the number of generated frames and therefore increase GPU cost. They also make interpolation artifacts easier to notice in difficult scenes such as subtitles, UI elements, occlusion, and fast cuts.
+---
+
+## The four NeoRIFE models
+
+NeoRIFE is an improved RIFE for anime and live action. It is designed to keep subtitles and UI steady while making motion smoother; even lyrics scrolling in the background hold their shape better.
+
+| Model | Notes | File |
+|---|---|---|
+| **NeoRIFE (standard)** | The best quality. For GPUs with headroom | `models/RIFE/NeoRIFE_v1_6_fp16.onnx` |
+| **NeoRIFE S** | Computes motion at 75% resolution for a lighter load. Looks almost the same as standard | `models/RIFE/NeoRIFE_v1_6_Lite75_fp16.onnx` |
+| **NeoRIFE XS** | Computes at 50% resolution: the lightest. Thin text may wobble a little, but quality is good for the load | `models/RIFE/NeoRIFE_v1_6_Lite50_fp16.onnx` |
+| **NeoRIFE 1.0** | The older version, with stronger training on limited animation. Less smooth, but subtitles are especially stable and motion looks natural | `models/RIFE/NeoRIFE_fp16.onnx` |
+
+**Which one?** Standard if your GPU has headroom, S or XS if it is heavy, 1.0 if stable subtitles matter most.
+
+### Anime and live action
+
+- **Anime:** smooths backgrounds scrolling sideways while keeping subtitles and UI on top of them from flickering.
+- **Live action:** camera pans that follow a person, or a car crossing the screen, look smoother. Where something hidden is revealed — a hand passing in front of a face, say — edges can warp.
+
+---
 
 ## DRBA
 
-DRBA is intended for animation-oriented interpolation where preserving the characteristic held-frame timing of 2s/3s animation is important.
+**distilDRBA v2 Lite** is anime-oriented interpolation that tries not to break the "holds" of Japanese anime drawn on twos and threes. Making every motion as smooth as possible is not its goal.
 
-It is a different goal from making every movement maximally smooth. Users who specifically want continuously smooth motion will usually prefer a RIFE-style interpolation approach.
+| | Suited to |
+|---|---|
+| **NeoRIFE** | Video in general, when you want continuous smooth motion |
+| **DRBA** | Anime, when you want to keep some of the drawn-on-twos character and holds |
+
+Neither is "better"; they aim at different things.
+
+---
+
+## Boost
+
+**Boost** makes high-factor interpolation with supported RIFE-type models (NeoRIFE and others) much faster.
+
+- Effective at **x2.5 and above**. The higher the factor, the bigger the difference.
+- Available with DirectML, NeoRTX, NeoAMD and NeoARC (not TensorRT).
+- The output changes very slightly. Some scenes measure a difference of a few hundredths of a percent, which is practically invisible.
+
+### Measured example (author's PC, 1080/24p source, NeoRTX, NeoRIFE standard)
+
+| Setting | Result |
+|---|---|
+| x2.5 (60 fps) | Around 25% GPU load, plenty of headroom |
+| x15 (360 fps), Boost off | GPU load over 95%, tops out around 230 fps. Generating 14 in-between frames every time is too much |
+| x15 (360 fps), **Boost on** | **Reaches 360 fps**, GPU load drops to around 30% |
+
+An RX 9060 XT (NeoAMD) also reaches 360 fps on 1080/24p. When comparing, use the same video and factor with **Stats** on.
+
+With NeoRTX's supported Lite models, when Boost detects a cut (scene change), it shows the previous frame for the first half of the interval and the next frame for the second half, so two different scenes are not blended together.
+
+---
 
 ## Output frame rate
 
-The FPS cap limits the input rate before filtering and interpolation. Multiply the accepted input rate by the interpolation factor to get the target output rate.
+The target fps after interpolation is **the input fps actually accepted × the factor**.
 
-|Effective input|Factor|Target output|
-|-|-|-|
-|24 fps|x2.5|60 fps|
-|8 fps|x15|120 fps|
-|24 fps|x15|360 fps|
+| Input | Factor | Target output |
+|---|---|---|
+| 24 fps | x2.5 | 60 fps |
+| 24 fps | x5 | 120 fps |
+| 24 fps | x15 | 360 fps |
+| 60 fps | x2 | 120 fps |
 
-At x15, Neo generates up to 14 intermediate frames per pair. The presentation rate in Stats and the monitor refresh rate measure different things. With VSync enabled, presentation can wait for the display. Check VSync when testing targets above the monitor refresh rate.
+- At x15, up to 14 frames are generated between each pair of originals.
+- **Present** fps in the stats and your monitor's Hz are different values. **With VSync on, presentation waits for the screen refresh**, so you cannot exceed the monitor's Hz.
+- **FPS cap** tends to break the relationship between neighboring frames and causes unnatural stutter. Unless you have a specific reason, keep **FPS cap off** and use a higher interpolation factor instead for natural smoothness.
 
-## Boost and low input rates
+---
 
-The Boost checkbox beside the multiplier speeds up supported RIFE models at x2.5 and above. It is available with DirectML, NeoRTX, NeoAMD and NeoARC. The output can change slightly. Use Stats with the same clip and multiplier to compare.
+## If it is heavy or stutters
 
-With supported Lite models in NeoRTX, Boost handles a detected cut by displaying the earlier frame for the first half of the interval and the later frame for the second half. This avoids blending two different scenes across the cut.
+- Lower the factor until the fps in the stats is stable
+- Turn on Boost (x2.5 and above)
+- Switch to a lighter model (S or XS)
+- Lower the capture size
+- Remove other ONNX filters
+- Hide the GUI and the control panel while watching (more stable)
+- Fullscreen tends to be smoother than windowed
+- Use the dedicated backend for your GPU ([NeoRTX / NeoAMD / NeoARC](ONNX-Backends))
 
-At 8 fps, a normal input interval is 125 ms. Version 0.99.7.1 fixes a timing check that could treat this interval as an interruption and repeatedly discard intermediate frames. If a low cap causes periodic stutter, update the main application to v0.99.7.1. The existing backend pack can be kept.
-
-## Performance
-
-Interpolation can be one of the heaviest operations in a chain. If it is too slow:
-
-* Lower capture resolution
-* Lower interpolation multiplier
-* Use a lighter interpolation model
-* Reduce other ONNX stages
-* For supported RIFE and DRBA models on GeForce RTX 30, 40 or 50 series, select [NeoRTX](ONNX-Backends)
+Subtitles, UI, occlusion and hard cuts make interpolation errors easier to see with any model. See [Known Limitations](Known-Limitations).
