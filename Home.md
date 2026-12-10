@@ -14,7 +14,7 @@ There is nothing to install. Extract the ZIP and run `cHiDeScaler-Neo.exe`.
 
 | Step | What to do | Page |
 |---|---|---|
-| 1 | Download from Releases, extract, launch | [Getting Started](Getting-Started) |
+| 1 | Download from Releases (which files? → [Download Guide](Download-Guide)), extract, launch | [Getting Started](Getting-Started) |
 | 2 | Click the window you want to enhance → pick a preset → **Scale** | [Getting Started](Getting-Started#basic-usage) |
 | 3 | Better quality: choose the capture size and the preset | [Upscaling](Upscaling) |
 | 4 | Smoother motion: frame interpolation (NeoRIFE) and Boost | [Frame Interpolation](Frame-Interpolation) |
@@ -28,6 +28,7 @@ There is nothing to install. Extract the ZIP and run `cHiDeScaler-Neo.exe`.
 
 ### Start here
 - [Getting Started](Getting-Started) — download, launch, first scaling, updates
+- [Download Guide](Download-Guide) — which ZIP files you need for your GPU
 - [Interface and Controls](Interface-and-Controls) — every GUI item, the control panel, stats, shortcuts
 - [Custom Languages](Custom-Languages)
 

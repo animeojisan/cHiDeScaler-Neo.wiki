@@ -5,6 +5,7 @@
 ### English
 **Start here**
 - [Getting Started](Getting-Started)
+- [Download Guide](Download-Guide)
 - [Interface / Controls](Interface-and-Controls)
 
 **Image quality**
@@ -32,6 +33,7 @@
 ### 日本語
 **はじめに**
 - [導入と基本操作](ja-Getting-Started)
+- [ダウンロード早見表](ja-Download-Guide)
 - [画面と操作項目](ja-Interface-and-Controls)
 
 **画質を上げる**

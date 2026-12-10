@@ -14,7 +14,7 @@
 
 | 手順 | 内容 | ページ |
 |---|---|---|
-| 1 | Releasesからダウンロードして展開・起動 | [導入と基本操作](ja-Getting-Started) |
+| 1 | Releasesからダウンロードして展開・起動（どれを落とす？→ [ダウンロード早見表](ja-Download-Guide)） | [導入と基本操作](ja-Getting-Started) |
 | 2 | 拡大したいウィンドウをクリック → プリセットを選んで「拡大」 | [導入と基本操作](ja-Getting-Started#基本の使い方) |
 | 3 | 画質を上げる：キャプチャ解像度とプリセットを選ぶ | [アップスケーリング](ja-Upscaling) |
 | 4 | もっと滑らかに：フレーム補間（NeoRIFE）とブースト | [フレーム補間](ja-Frame-Interpolation) |
@@ -28,6 +28,7 @@
 
 ### はじめに
 - [導入と基本操作](ja-Getting-Started) — ダウンロード、起動、最初の拡大、アップデート
+- [ダウンロード早見表](ja-Download-Guide) — GPU別に必要なZIPがひと目でわかる
 - [画面と操作項目](ja-Interface-and-Controls) — GUIの全項目、操作パネル、統計、ショートカット
 - [言語ファイルを追加する](ja-Custom-Languages)
 
