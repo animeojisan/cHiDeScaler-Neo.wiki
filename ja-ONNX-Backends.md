@@ -27,13 +27,11 @@
 |---|---|---|
 | **GeForce RTX 30 / 40 / 50** | **NeoRTX** | 約3倍 |
 | **Radeon RX 9000（RDNA 4）** | **NeoAMD** | 約1.5〜2倍 |
-| **Intel Arc A / B** | **NeoARC** | 約5倍² |
+| **Intel Arc A / B** | **NeoARC** | 約2.5倍 |
 | GeForce RTX 20 | DirectML、または TensorRT | TensorRTはモデルにより約1.6〜2.3倍 |
 | その他のGPU・iGPU | DirectML | — |
 
 ¹ 本体READMEに掲載している概要値です。モデル、入力解像度、補間倍率によって差は変わります。3社を同じ条件で比べたランキングではありません。
-
-² Intel Arc はDirectMLとの相性が悪く、もともと処理がかなり遅いGPUです。NeoARCを使うとArc本来の速さが出るようになるので、倍率が大きくなっています。**ArcがRTXより速いという意味ではありません。**
 
 ---
 

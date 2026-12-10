@@ -27,13 +27,11 @@ If you are new to Neo, try the presets with the main app alone (DirectML) first.
 |---|---|---|
 | **GeForce RTX 30 / 40 / 50** | **NeoRTX** | about 3x |
 | **Radeon RX 9000 (RDNA 4)** | **NeoAMD** | about 1.5–2x |
-| **Intel Arc A / B** | **NeoARC** | about 5x² |
+| **Intel Arc A / B** | **NeoARC** | about 2.5x |
 | GeForce RTX 20 | DirectML, or TensorRT | TensorRT: about 1.6–2.3x depending on the model |
 | Other GPUs / iGPUs | DirectML | — |
 
 ¹ Summary values from the main README. The gain depends on the model, input resolution and interpolation factor. This is not a ranking of the three vendors under identical conditions.
-
-² Intel Arc does not get along well with DirectML and is very slow there to begin with. NeoARC lets Arc run at its real speed, so the factor is large. **It does not mean Arc is faster than RTX.**
 
 ---
 
