@@ -2,7 +2,10 @@
 
 [English](Home) | [日本語](ja-Download-Guide)
 
-The **Assets** list on [Releases](https://github.com/animeojisan/cHiDeScaler-Neo/releases) has many ZIP files, but **you only need the main app plus, at most, one pack for your GPU**. Everything else is optional.
+> **Neo works with the main app (`cHiDeScaler-Neo-v1.0.0.zip`) alone.**
+> On any GPU, just download and extract the main app to use AI upscaling, denoising, frame interpolation and the other main features (DirectML).
+
+The **Assets** list on [Releases](https://github.com/animeojisan/cHiDeScaler-Neo/releases) has many ZIP files, but everything other than the main app is **optional**. A pack is only for when you want more speed: add the one that matches your GPU later. Try the main app on its own first.
 
 ---
 
@@ -12,9 +15,9 @@ Open Task Manager (`Ctrl`+`Shift`+`Esc`) → **Performance** → **GPU**. The GP
 
 ---
 
-## 2. What to download for your GPU
+## 2. Optional speed-up pack for your GPU
 
-| Your GPU | Required | For more speed (recommended) | Copy to |
+| Your GPU | Required | For more speed (optional) | Copy to |
 |---|---|---|---|
 | **GeForce RTX 30 / 40 / 50** | Main app | `NeoRTX-Backend-Pack.zip` | `backends\neortx\` |
 | **Radeon RX 9000** (RX 9060 / 9070 etc., RDNA 4) | Main app | `NeoAMD-Backend-Pack.zip` | `backends\neoamd\` |

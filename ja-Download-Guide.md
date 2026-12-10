@@ -2,7 +2,10 @@
 
 [English](Download-Guide) | [日本語](ja-Home)
 
-[Releases](https://github.com/animeojisan/cHiDeScaler-Neo/releases) の **Assets** には多くのZIPが並んでいますが、**必要なのは本体と、GPUに合うパック1つだけ** です。ほかはすべて任意です。
+> **Neoは本体（`cHiDeScaler-Neo-v1.0.0.zip`）だけで動きます。**
+> どのGPUでも、本体をダウンロードして展開するだけで、AIアップスケーリング・ノイズ除去・フレーム補間などの主な機能を使えます（DirectML）。
+
+[Releases](https://github.com/animeojisan/cHiDeScaler-Neo/releases) の **Assets** には多くのZIPが並んでいますが、本体以外はすべて **任意** です。パックは「もっと速くしたい」ときに、GPUに合うものを後から1つ足すだけで構いません。まずは本体だけで試してください。
 
 ---
 
@@ -12,9 +15,9 @@
 
 ---
 
-## 2. GPU別：ダウンロードするもの
+## 2. GPU別：速くしたいときに足すパック
 
-| お使いのGPU | 必須 | 速くするなら（おすすめ） | 置き場所 |
+| お使いのGPU | 必須 | もっと速くしたいとき（任意） | 置き場所 |
 |---|---|---|---|
 | **GeForce RTX 30 / 40 / 50** | 本体 | `NeoRTX-Backend-Pack.zip` | `backends\neortx\` |
 | **Radeon RX 9000**（RX 9060 / 9070 など、RDNA 4） | 本体 | `NeoAMD-Backend-Pack.zip` | `backends\neoamd\` |
