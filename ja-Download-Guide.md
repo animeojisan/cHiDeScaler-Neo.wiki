@@ -2,7 +2,7 @@
 
 [English](Download-Guide) | [日本語](ja-Home)
 
-> **Neoは本体（`cHiDeScaler-Neo-v1.0.0.zip`）だけで動きます。**
+> **Neoは本体（`cHiDeScaler-Neo-vX.Y.Z.zip`）だけで動きます。**
 > どのGPUでも、本体をダウンロードして展開するだけで、AIアップスケーリング・ノイズ除去・フレーム補間などの主な機能を使えます（DirectML）。
 
 [Releases](https://github.com/animeojisan/cHiDeScaler-Neo/releases) の **Assets** には多くのZIPが並んでいますが、本体以外はすべて **任意** です。パックは「もっと速くしたい」ときに、GPUに合うものを後から1つ足すだけで構いません。まずは本体だけで試してください。
@@ -25,7 +25,8 @@
 | **GeForce RTX 20** | 本体 | TensorRT（Part1・Part2 の2つ） | `backends\tensorrt\` |
 | GeForce GTX、Radeon RX 7000以前、内蔵GPU など | 本体 | なし（DirectMLで動作） | — |
 
-- **本体** ＝ `cHiDeScaler-Neo-v1.0.0.zip`。どのGPUでもこれだけで動きます（DirectML）。
+- **本体** ＝ `cHiDeScaler-Neo-vX.Y.Z.zip`。どのGPUでもこれだけで動きます（DirectML）。
+- `X.Y.Z` は版番号です。Releasesでいちばん上（最新）のものを選んでください。
 - 専用パックで対応していないモデルは、自動でDirectMLに切り替わります。入れて困ることはありません。
 - RTX 30 / 40 / 50 では、TensorRTよりNeoRTXのほうが高速です。両方入れる必要はありません。
 
@@ -45,16 +46,18 @@
 
 ## 4. ファイルの大きさの目安
 
+版によって多少変わります。
+
 | ファイル | 大きさ |
 |---|---:|
-| 本体 `cHiDeScaler-Neo-v1.0.0.zip` | 約80 MB |
+| 本体 `cHiDeScaler-Neo-vX.Y.Z.zip` | 約80 MB |
 | `NeoRTX-Backend-Pack.zip` | 約250 MB |
 | `NeoAMD-Backend-Pack.zip` | 約225 MB |
 | `NeoArc-Backend-Pack.zip` | 約80 MB |
 | TensorRT Part1 ＋ Part2 | 約3.3 GB（2つ合計） |
 | `nvngx_dlssnr.zip` | 約110 MB |
 | `MVUtensils-Backend-Pack.zip` | 約10 MB |
-| `cHiDeScaler-Neo-v1.0.0-source.zip` | ソースコード（使うだけなら不要） |
+| `cHiDeScaler-Neo-vX.Y.Z-source.zip` | ソースコード（使うだけなら不要） |
 
 ---
 

@@ -2,7 +2,7 @@
 
 [English](Home) | [日本語](ja-Download-Guide)
 
-> **Neo works with the main app (`cHiDeScaler-Neo-v1.0.0.zip`) alone.**
+> **Neo works with the main app (`cHiDeScaler-Neo-vX.Y.Z.zip`) alone.**
 > On any GPU, just download and extract the main app to use AI upscaling, denoising, frame interpolation and the other main features (DirectML).
 
 The **Assets** list on [Releases](https://github.com/animeojisan/cHiDeScaler-Neo/releases) has many ZIP files, but everything other than the main app is **optional**. A pack is only for when you want more speed: add the one that matches your GPU later. Try the main app on its own first.
@@ -25,7 +25,8 @@ Open Task Manager (`Ctrl`+`Shift`+`Esc`) → **Performance** → **GPU**. The GP
 | **GeForce RTX 20** | Main app | TensorRT (both Part1 and Part2) | `backends\tensorrt\` |
 | GeForce GTX, Radeon RX 7000 or older, integrated GPUs, etc. | Main app | None (runs on DirectML) | — |
 
-- **Main app** = `cHiDeScaler-Neo-v1.0.0.zip`. It works on any GPU by itself (DirectML).
+- **Main app** = `cHiDeScaler-Neo-vX.Y.Z.zip`. It works on any GPU by itself (DirectML).
+- `X.Y.Z` is the version number. Pick the one at the top of Releases (the latest).
 - Models a dedicated pack does not support fall back to DirectML automatically, so installing a pack never breaks anything.
 - On RTX 30 / 40 / 50, NeoRTX is faster than TensorRT. You do not need both.
 
@@ -43,18 +44,20 @@ Add these only if you want them. They can be combined with the GPU pack above.
 
 ---
 
-## 4. File sizes
+## 4. Approximate file sizes
+
+Sizes vary slightly between versions.
 
 | File | Size |
 |---|---:|
-| Main app `cHiDeScaler-Neo-v1.0.0.zip` | about 80 MB |
+| Main app `cHiDeScaler-Neo-vX.Y.Z.zip` | about 80 MB |
 | `NeoRTX-Backend-Pack.zip` | about 250 MB |
 | `NeoAMD-Backend-Pack.zip` | about 225 MB |
 | `NeoArc-Backend-Pack.zip` | about 80 MB |
 | TensorRT Part1 + Part2 | about 3.3 GB (both together) |
 | `nvngx_dlssnr.zip` | about 110 MB |
 | `MVUtensils-Backend-Pack.zip` | about 10 MB |
-| `cHiDeScaler-Neo-v1.0.0-source.zip` | Source code (not needed to use the app) |
+| `cHiDeScaler-Neo-vX.Y.Z-source.zip` | Source code (not needed to use the app) |
 
 ---
 
