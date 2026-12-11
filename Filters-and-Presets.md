@@ -63,8 +63,8 @@ All are aimed at digitally produced anime from the 2000s on.
 
 | Preset | Chain | Notes |
 |---|---|---|
-| **AniSD+ [SD Anime]** | AniSD → aWarpSharp3 → FSRCNNX | Makes line art darker, thicker and crisper. Suits shows with little detail |
-| **W2xEX [SD Anime]** | W2xEX → FSRCNNX | Gives a softer picture on good sources |
+| **AniSD+ [SD Anime]** | AniSD → aWarpSharp3 → FSRCNNX | Gives a softer picture on good sources. With some sources it tends to look dull and blurry |
+| **W2xEX [SD Anime]** | W2xEX → FSRCNNX | Makes line art darker, thicker and crisper. Suits shows with little detail |
 | **SD Anime V2NR** | AnimeJaNai V2 → denoise → Anime4K → Thin HQ | Based on the older AnimeJaNai V2. Sharp and crisp, but can look oily |
 | **SD-HD Anime ∞** | AnimeJaNai HD Sharp → Anime4K Restore VL → Upscale L → aWarpSharp3 | For both SD and HD material; avoids a flat look and adds crispness |
 | **SD Anime Σ** | AnimeJaNai SD → FSRCNNX → Anime4K Thin HQ | The author's top pick. SD sources look like natural 4K. Thin HQ (thins line art) can be turned off to taste |

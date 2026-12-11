@@ -63,8 +63,8 @@ Neoは、フィルターチェーンに並んでいる **上から順に** フ�
 
 | プリセット | 構成 | 特徴 |
 |---|---|---|
-| **AniSD+ [SD Anime]** | AniSD → aWarpSharp3 → FSRCNNX | 主線を濃く太くくっきり。描き込みの少ない作品と相性が良い |
-| **W2xEX [SD Anime]** | W2xEX → FSRCNNX | ソースの品質が良いと柔らかめの画質に |
+| **AniSD+ [SD Anime]** | AniSD → aWarpSharp3 → FSRCNNX | ソースの品質が良いと柔らかめの画質に。ソースによっては眠くぼやけやすい傾向あり |
+| **W2xEX [SD Anime]** | W2xEX → FSRCNNX | 主線を濃く太くくっきり。描き込みの少ない作品と相性が良い |
 | **SD Anime V2NR** | AnimeJaNai V2 → デノイズ → Anime4K → Thin HQ | AnimeJaNai旧版V2ベース。くっきりシャープになる反面、ギトつく傾向あり |
 | **SD-HD Anime ∞** | AnimeJaNai HD Sharp → Anime4K Restore VL → Upscale L → aWarpSharp3 | SD/HD素材どちらも想定。のっぺりを抑えてくっきりさせます |
 | **SD Anime Σ** | AnimeJaNai SD → FSRCNNX → Anime4K Thin HQ | 作者イチオシ。SDソースを自然な4K品質で楽しめます。Thin HQ（主線を細くする）は好みでオフにしても可 |
